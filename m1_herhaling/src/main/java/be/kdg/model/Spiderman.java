@@ -6,7 +6,7 @@ import java.util.Objects;
 public class Spiderman implements Comparable<Spiderman>{
 
     //attributen
-    private String realName, aka;
+    private String realName, alias;
     private double height;
     private int earth;
     private Gender gender;
@@ -14,12 +14,12 @@ public class Spiderman implements Comparable<Spiderman>{
 
     //constructors
     public Spiderman(){
-        Spiderman spiderman = new Spiderman("Unknown", "Unknown", 0, 0, Gender.UNKNOWN, LocalDate.now());
+        this("Unknown", "Unknown", 0, 0, Gender.UNKNOWN, LocalDate.now());
     }
 
-    public Spiderman(String realName, String aka, double height, int earth, Gender gender, LocalDate releaseDate) {
+    public Spiderman(String realName, String alias, double height, int earth, Gender gender, LocalDate releaseDate) {
         setRealName(realName);
-        setAka(aka);
+        setAlias(alias);
         setHeight(height);
         setEarth(earth);
         setGender(gender);
@@ -31,8 +31,8 @@ public class Spiderman implements Comparable<Spiderman>{
         return realName;
     }
 
-    public String getAka() {
-        return aka;
+    public String getAlias() {
+        return alias;
     }
 
     public double getHeight() {
@@ -60,11 +60,11 @@ public class Spiderman implements Comparable<Spiderman>{
         }
     }
 
-    public void setAka(String aka) {
-        if(aka.isEmpty()) {
-            this.aka = "spider-man";
+    public void setAlias(String alias) {
+        if(alias.isEmpty()) {
+            this.alias = "spider-man";
         }
-        this.aka = aka;
+        this.alias = alias;
     }
 
     public void setHeight(double height) {
@@ -118,6 +118,6 @@ public class Spiderman implements Comparable<Spiderman>{
     @Override
     public String toString() {
         // TODO moet nog formatteren op equal starting points
-        return String.format("%s %s %f %d %s %tF", realName, aka, height, earth, gender, releaseDate);
+        return String.format("%-20s Alias: %-20s height: %-10.2f Earth-%-10d gender: %-10s Release Date %-10tF", realName, alias, height, earth, gender, releaseDate);
     }
 }
