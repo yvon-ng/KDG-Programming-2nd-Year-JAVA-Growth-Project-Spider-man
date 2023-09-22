@@ -1,6 +1,5 @@
 package be.kdg.model;
 
-import java.awt.geom.Arc2D;
 import java.util.*;
 
 public class Spidermen {
@@ -31,7 +30,7 @@ public class Spidermen {
         }
     }
     //attributen
-    private TreeSet<Spiderman> spidermen = new TreeSet<>();
+    private final TreeSet<Spiderman> spidermen = new TreeSet<>();
     //methodes
     public boolean add(Spiderman spiderman){
         return spidermen.add(spiderman); // maybe return op appart lijn

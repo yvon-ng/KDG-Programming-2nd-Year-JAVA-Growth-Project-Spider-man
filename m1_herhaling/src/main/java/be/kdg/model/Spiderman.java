@@ -62,7 +62,7 @@ public class Spiderman implements Comparable<Spiderman>{
 
     public void setAlias(String alias) {
         if(alias.isEmpty()) {
-            this.alias = "spider-man";
+            alias = "SpiderMan";
         }
         this.alias = alias;
     }
@@ -70,8 +70,11 @@ public class Spiderman implements Comparable<Spiderman>{
     public void setHeight(double height) {
         if(height < 0){
             throw new IllegalArgumentException("Height cannot be negative");
+        }else if(height > 100){
+            throw new IllegalArgumentException("Make sure the height is meters");
         }else{
             this.height = height;
+
         }
     }
 
@@ -102,22 +105,26 @@ public class Spiderman implements Comparable<Spiderman>{
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Spiderman spiderman = (Spiderman) o;
-        return Objects.equals(spiderman.realName, realName) && earth == spiderman.earth;
+        return earth == spiderman.earth && spiderman.realName.equals(realName)  ;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(realName, earth);
+        return Objects.hash(earth, realName);
     }
 
     @Override
     public int compareTo(Spiderman o) {
-        return o.earth - this.earth;
+        int earthComparison = o.earth - this.earth;
+        if(earthComparison == 0){
+            return o.realName.compareTo(realName);
+        }
+        return earthComparison;
     }
 
     @Override
     public String toString() {
         // TODO moet nog formatteren op equal starting points
-        return String.format("%-20s Alias: %-20s height: %-10.2f Earth-%-10d gender: %-10s Release Date %-10tF", realName, alias, height, earth, gender, releaseDate);
+        return String.format("Name: %-30s Alias: %-40s height: %-10.2f Earth-%-10d gender: %-10s Release Date: %-10tF", realName, alias, height, earth, gender, releaseDate);
     }
 }
