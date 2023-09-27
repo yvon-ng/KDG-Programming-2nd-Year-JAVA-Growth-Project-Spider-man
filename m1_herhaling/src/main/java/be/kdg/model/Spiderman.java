@@ -124,7 +124,6 @@ public class Spiderman implements Comparable<Spiderman>{
 
     @Override
     public String toString() {
-        // TODO moet nog formatteren op equal starting points
         return String.format("Name: %-30s Alias: %-40s height: %-10.2f Earth-%-10d gender: %-10s Release Date: %-10tF", realName, alias, height, earth, gender, releaseDate);
     }
 }

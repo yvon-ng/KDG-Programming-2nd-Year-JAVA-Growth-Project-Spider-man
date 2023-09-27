@@ -24,9 +24,6 @@ public class Spidermen {
         @Override
         public int compare(Spiderman o1, Spiderman o2) {
             return o1.getReleaseDate().compareTo(o2.getReleaseDate());
-            //        Date date1 = spiderman1.getReleaseDate();
-            //        Date date2 = spiderman2.getReleaseDate();
-            //        return date1.compareTo(date2);
         }
     }
     //attributen
@@ -36,10 +33,11 @@ public class Spidermen {
         return spidermen.add(spiderman); // maybe return op appart lijn
     }
 
-    public boolean remove(String realName, int earth){
+    public boolean remove(String realName, int earth) {
         Iterator<Spiderman> iterator = spidermen.iterator();
-        for (Spiderman s : spidermen){
-            if(s.getRealName().equals(realName) && s.getEarth() == earth){
+        while (iterator.hasNext()) {
+            Spiderman s = iterator.next();
+            if (s.getEarth() == earth && s.getRealName().equals(realName)) {
                 iterator.remove();
                 return true;
             }
@@ -48,7 +46,7 @@ public class Spidermen {
     }
 
     public Spiderman search(String realName, int earth){
-        for (Spiderman s : spidermen) { //moet misschien met een while loop Iterator.hasnext
+        for (Spiderman s : spidermen) {
             if(s.getRealName().equals(realName) && s.getEarth() == earth){
                 return s;
             }

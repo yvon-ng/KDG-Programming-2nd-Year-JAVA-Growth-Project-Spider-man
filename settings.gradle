@@ -1,3 +1,4 @@
 rootProject.name = 'groeiproject2023'
 include 'm1_herhaling'
+include 'm2_generics'
 

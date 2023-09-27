@@ -9,11 +9,12 @@ public class Demo_1 {
     public static void main(String[] args) {
         Spidermen spidermen = new Spidermen();
         Data.fillData();
+
         Spiderman spidermanDubbel = new Spiderman("Ben Reilly","Scarlet Spider",45.24d,94, Gender.UNKNOWN, LocalDate.now());
         Spiderman spidermanUnkown = new Spiderman();
 
         //illegal arguments testing / exceptions testing
-        Spiderman spidermanIllegalExceptionTesting = new Spiderman("Von","",100,4045,Gender.UNKNOWN,LocalDate.now());
+        Spiderman spidermanIllegalExceptionTesting = new Spiderman("Von","9",100,4045,Gender.UNKNOWN,LocalDate.now());
 
         //add all spidermen(Data) to the list
         for (int i = 0; i < Data.getData().size(); i++) {
@@ -32,9 +33,9 @@ public class Demo_1 {
         System.out.println();
         System.out.println(spidermen.search("Peter B. Parker", 616)); //search function testing
 
-        //TODO: remove function testing
         System.out.println();
-//        spidermen.remove("Miles Morales", 1610);
+        spidermen.remove("Miles Morales", 1610);
+        System.out.println("Zoals je (niet)ziet is Miles Morales verwijdered in de tabel");
         for (Spiderman s: spidermen.getSpidermen()) {
             System.out.println(s); //print list
         }
@@ -60,7 +61,5 @@ public class Demo_1 {
         for (Spiderman s: spidermen.sortedOnReleaseDate()) {
             System.out.println(s); //print list
         }
-//        System.out.println(Data.getData().size());
-//        System.out.println(Data.getData());
     }
 }
