@@ -8,15 +8,22 @@ import java.util.Objects;
  *
  * @author Mark Ng (Shaden)
  * @version 1.0
- * @see <a href="https://intothespiderverse.fandom.com/wiki/Spider-Verse_Wiki"
+ * @see <a href="https://intothespiderverse.fandom.com/wiki/Spider-Verse_Wiki">https://intothespiderverse.fandom.com/wiki/Spider-Verse_Wiki</a>
  */
 public class Spiderman implements Comparable<Spiderman>{
 
     //attributen
-    private String realName, alias;
+    /** realName: Spider-man naam/officieel identiteit */
+    private String realName;
+    /** alias: Superhelden naam of alias */
+    private String alias;
+    /** height: Lengte in m */
     private double height;
+    /** earth: Afkomst wereld/universum van de spider-man uitgedrukt in nummer*/
     private int earth;
+    /** gender: Gender van de spider-man*/
     private Gender gender;
+    /** releaseDate: De eerste verschijning van de spider-man uitgedrukt in datum "dd/MM/yyyy"*/
     private LocalDate releaseDate;
 
     //constructors
@@ -31,12 +38,12 @@ public class Spiderman implements Comparable<Spiderman>{
     /**
      * Deze constructor maakt een spiderman aan a.d.h.v
      *
-     * @param realName
-     * @param alias
-     * @param height
-     * @param earth
-     * @param gender
-     * @param releaseDate
+     * @param realName De echte identiteit van een spider-man
+     * @param alias De superhelden naam of een alias van de spider-man
+     * @param height De lengte van een spider-man
+     * @param earth De afkomst van wereld/universum
+     * @param gender Het geslacht van de spider-man
+     * @param releaseDate De Datum van de eerste verschijning van de spider-man
      */
     public Spiderman(String realName, String alias, double height, int earth, Gender gender, LocalDate releaseDate) {
         setRealName(realName);
@@ -64,6 +71,11 @@ public class Spiderman implements Comparable<Spiderman>{
         return earth;
     }
 
+    /**
+     * Getter voor de gender van de spider-man
+     * @return Enum Value van het type Gender
+     * @see "m2_generics/src/main/java/be/kdg/model/Gender.java"
+     */
     public Gender getGender() {
         return gender;
     }
@@ -107,6 +119,11 @@ public class Spiderman implements Comparable<Spiderman>{
         }
     }
 
+    /**
+     * Set voor de gender van de spider-man
+     * @param gender de gender van de spider
+     * @see "m2_generics/src/main/java/be/kdg/model/Gender.java"
+     */
     public void setGender(Gender gender) {
         this.gender = gender;
     }
