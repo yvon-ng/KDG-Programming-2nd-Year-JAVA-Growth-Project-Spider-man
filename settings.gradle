@@ -1,4 +1,8 @@
 rootProject.name = 'groeiproject2023'
 include 'm1_herhaling'
 include 'm2_generics'
+include 'm3_reflection'
+include 'm3_reflection:m4_streams'
+findProject(':m3_reflection:m4_streams')?.name = 'm4_streams'
+include 'm4_streams'
 
