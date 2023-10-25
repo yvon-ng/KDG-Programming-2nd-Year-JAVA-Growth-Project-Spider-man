@@ -57,20 +57,16 @@ public class ReflectionTools {
     public static Object runAnnotated (Class<?> aclass) throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
         Constructor constructor = aclass.getDeclaredConstructor();
         Object object = constructor.newInstance();
-        Method[] methods = object.getClass().getDeclaredMethods();
+        Method[] methods = aclass.getMethods(); //was eerst getDeclaredMethods maar omdat alle geannoteerde methods in de superklasse staan heb ik het naar getMethods aangepast
         for (Method method : methods) {
+            Annotation annotation = method.getAnnotation(CanRun.class);
             if(method.isAnnotationPresent(CanRun.class)){
-//                Class<?>[] parameters = method.getParameterTypes();
-//                if(parameters == String){
-//
-//                }
-                Type[] type = method.getGenericParameterTypes();
-                if(type = String){
-
+                String annotationValue = ((CanRun) annotation).value();
+                if(method.getParameterTypes()[0] == String.class){
+                    method.invoke(object, annotationValue);
                 }
             }
         }
-//        System.out.println("Created default object: " + methods.getClass().getSimpleName());
         return object;
     }
 }

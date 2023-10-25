@@ -6,17 +6,18 @@ import be.kdg.model.Spidermen;
 import be.kdg.model.SuperHero;
 import be.kdg.reflection.ReflectionTools;
 
-import javax.management.ReflectionException;
 import java.lang.reflect.InvocationTargetException;
-import java.time.LocalDate;
 
 public class Demo_3 {
     public static void main(String[] args) {
-//        ReflectionTools.ClassAnalysis(SuperHero.class, Spiderman.class, Spidermen.class);
+        ReflectionTools.ClassAnalysis(SuperHero.class, Spiderman.class, Spidermen.class);
         try {
-            ReflectionTools.runAnnotated(Spiderman.class);
+            System.out.println("\n\n------------------------------------------------");
+            System.out.println("Aangemaakt object door runAnnotated:");
+            System.out.println(ReflectionTools.runAnnotated(Spiderman.class)); //mijn can run methodes zitten in the superhero
+            System.out.println("------------------------------------------------");
         }catch (InvocationTargetException | NoSuchMethodException | InstantiationException | IllegalAccessException e){
-            System.out.println(e.getMessage());
+            System.out.println("ERROR " + e.getMessage());
         }
     }
 }
