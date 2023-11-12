@@ -19,5 +19,6 @@ public class Demo_3 {
         }catch (InvocationTargetException | NoSuchMethodException | InstantiationException | IllegalAccessException e){
             System.out.println("ERROR " + e.getMessage());
         }
+        //TODO check wrm niet volledig finished by script van mnr
     }
 }

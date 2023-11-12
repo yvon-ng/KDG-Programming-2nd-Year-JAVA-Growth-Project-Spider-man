@@ -1,31 +1,34 @@
 package be.kdg.model;
 
 import java.util.*;
+import java.util.function.Function;
 
 public class Spidermen {
 
-    //inner classes
-    public static class comparatorEarth implements Comparator<Spiderman>{
+//    //inner classes
+//    public static class comparatorEarth implements Comparator<Spiderman>{
+//
+//        @Override
+//        public int compare(Spiderman o1, Spiderman o2) {
+//            return o1.getEarth() - o2.getEarth();
+//        }
+//    }
+//    public static class comparatorHeight implements Comparator<Spiderman>{
+//
+//        @Override
+//        public int compare(Spiderman o1, Spiderman o2) {
+//            return Double.compare(o1.getHeight(), o2.getHeight());
+//        }
+//    }
+//    public static class comparatorRelaseDate implements Comparator<Spiderman>{
+//
+//        @Override
+//        public int compare(Spiderman o1, Spiderman o2) {
+//            return o1.getReleaseDate().compareTo(o2.getReleaseDate());
+//        }
+//    }
 
-        @Override
-        public int compare(Spiderman o1, Spiderman o2) {
-            return o1.getEarth() - o2.getEarth();
-        }
-    }
-    public static class comparatorHeight implements Comparator<Spiderman>{
 
-        @Override
-        public int compare(Spiderman o1, Spiderman o2) {
-            return Double.compare(o1.getHeight(), o2.getHeight());
-        }
-    }
-    public static class comparatorRelaseDate implements Comparator<Spiderman>{
-
-        @Override
-        public int compare(Spiderman o1, Spiderman o2) {
-            return o1.getReleaseDate().compareTo(o2.getReleaseDate());
-        }
-    }
     //attributen
     private final TreeSet<Spiderman> spidermen = new TreeSet<>();
     //methodes
@@ -54,24 +57,28 @@ public class Spidermen {
         return null;
     }
 
-    public List<Spiderman> sortedOnHeight(){
-        List<Spiderman> sortedList = new ArrayList<>(spidermen);
-        sortedList.sort(new comparatorHeight());
-        return sortedList;
+//    public List<Spiderman> sortedOnHeight(){
+//        List<Spiderman> sortedList = new ArrayList<>(spidermen);
+//        sortedList.sort(new comparatorHeight());
+//        return sortedList;
+//    }
+//
+//    public List<Spiderman> sortedOnEarth(){
+//        List<Spiderman> sortedList = new ArrayList<>(spidermen);
+//        sortedList.sort(new comparatorEarth());
+//        return sortedList;
+//    }
+//
+//    public List<Spiderman> sortedOnReleaseDate(){
+//        List<Spiderman> sortedList = new ArrayList<>(spidermen);
+//        sortedList.sort(new comparatorRelaseDate());
+//        return sortedList;
+//    }
+    public List<Spiderman> sortedBy(Function<Spiderman, Comparable> function) {
+        List<Spiderman> sortedItems = new ArrayList<>(spidermen);
+        Collections.sort(sortedItems, Comparator.comparing(function));
+        return sortedItems;
     }
-
-    public List<Spiderman> sortedOnEarth(){
-        List<Spiderman> sortedList = new ArrayList<>(spidermen);
-        sortedList.sort(new comparatorEarth());
-        return sortedList;
-    }
-
-    public List<Spiderman> sortedOnReleaseDate(){
-        List<Spiderman> sortedList = new ArrayList<>(spidermen);
-        sortedList.sort(new comparatorRelaseDate());
-        return sortedList;
-    }
-
     public int getSize(){
         return spidermen.size();
     }
