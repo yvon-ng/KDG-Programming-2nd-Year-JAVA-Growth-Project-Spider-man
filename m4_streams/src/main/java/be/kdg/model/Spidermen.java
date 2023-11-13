@@ -37,24 +37,27 @@ public class Spidermen {
     }
 
     public boolean remove(String realName, int earth) {
-        Iterator<Spiderman> iterator = spidermen.iterator();
-        while (iterator.hasNext()) {
-            Spiderman s = iterator.next();
-            if (s.getEarth() == earth && s.getRealName().equals(realName)) {
-                iterator.remove();
-                return true;
-            }
-        }
-        return false;
+//        Iterator<Spiderman> iterator = spidermen.iterator();
+//        while (iterator.hasNext()) {
+//            Spiderman s = iterator.next();
+//            if (s.getEarth() == earth && s.getRealName().equals(realName)) {
+//                iterator.remove();
+//                return true;
+//            }
+//        }
+//        return false;
+        spidermen.removeIf(s -> s.getEarth() == earth && s.getRealName().equals(realName));
+        return !spidermen.isEmpty();
     }
 
     public Spiderman search(String realName, int earth){
-        for (Spiderman s : spidermen) {
-            if(s.getRealName().equals(realName) && s.getEarth() == earth){
-                return s;
-            }
-        }
-        return null;
+//        for (Spiderman s : spidermen) {
+//            if(s.getRealName().equals(realName) && s.getEarth() == earth){
+//                return s;
+//            }
+//        }
+//        return null;
+        return spidermen.stream().filter(s -> s.getRealName().equals(realName) && s.getEarth() == earth).findFirst().orElse(null);
     }
 
 //    public List<Spiderman> sortedOnHeight(){
