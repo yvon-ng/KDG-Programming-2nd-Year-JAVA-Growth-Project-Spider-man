@@ -1,0 +1,65 @@
+package be.kdg.model;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
+import java.util.Comparator;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class SpidermenTest {
+    private Spiderman spiderman1;
+    private Spiderman spiderman2;
+    private Spiderman spiderman3;
+    private Spiderman spiderman4;
+    private Spiderman spiderman5;
+    private Spidermen spidermen;
+
+    @BeforeEach
+    void setUp() {
+        spiderman1 = new Spiderman("Shaden Ng", "Pinoy-spider", 1.73,
+                91518, Gender.MAN, LocalDate.of(2004,9,9));
+        spiderman2 = new Spiderman("Trishalyn Panis", "Spider-maramba", 1.58954,
+                1808, Gender.WOMAN, LocalDate.of(2004,9,18));
+        spiderman3 = new Spiderman("Syron Paloma", "Spiderboy", 1.54,
+                5448, Gender.MAN, LocalDate.of(2011,4,9));
+        spiderman4 = new Spiderman("Yshean Lauren", "Man-Spider", 1.32,
+                1, Gender.MAN, LocalDate.of(2018,9,18));
+        spiderman5 = new Spiderman();
+        spidermen = new Spidermen();
+        spidermen.add(spiderman1);
+        spidermen.add(spiderman2);
+        spidermen.add(spiderman3);
+        spidermen.add(spiderman4);
+        spidermen.add(spiderman5);
+    }
+
+    @Test
+    public void testAdd(){
+        Spiderman spidermanToAdd = new Spiderman("Vonak", "Gagamboy", 1.80,
+                80085, Gender.UNKNOWN, LocalDate.of(1144,1,21));
+
+        assertNull(spidermen.search(spidermanToAdd.getRealName(), spidermanToAdd.getEarth()),() -> String.format("%s is al in de lijst (dubbel)", spidermanToAdd.getRealName()));
+        assertTrue(spidermen.add(spidermanToAdd), () -> String.format("%s kon niet toegevoegd worden", spidermanToAdd));
+    }
+
+    @Test
+    public void testRemove(){
+        int spidermanToRemoveEarth = 0;
+        String spidermanToRemoveName = "Unknown";
+        int sizeBeforeRemove = spidermen.getSize();
+        assertNotNull(spidermen.search(spidermanToRemoveName, spidermanToRemoveEarth), () -> String.format("Spiderman met RealName: %s en van Earth-%s is NIET in de list", spidermanToRemoveName, spidermanToRemoveEarth));
+        spidermen.remove(spidermanToRemoveName,spidermanToRemoveEarth);
+        int sizeAfterRemove = spidermen.getSize();
+        assertNotEquals(sizeBeforeRemove, sizeAfterRemove, ()-> String.format("Het verwijderen van de Spiderman met RealName: %s en van Earth-%s is niet gelukt", spidermanToRemoveName, spidermanToRemoveEarth));
+    }
+
+    @Test
+    public void testSortedByEarth(){
+        spidermen.sortedBy(Spiderman::getEarth);
+        assertAll(
+                () -> assertEquals()
+                );
+    }
+}

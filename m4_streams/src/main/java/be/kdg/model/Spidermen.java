@@ -46,8 +46,7 @@ public class Spidermen {
 //            }
 //        }
 //        return false;
-        spidermen.removeIf(s -> s.getEarth() == earth && s.getRealName().equals(realName));
-        return !spidermen.isEmpty();
+        return spidermen.removeIf(s -> s.getEarth() == earth && s.getRealName().equals(realName));
     }
 
     public Spiderman search(String realName, int earth){
@@ -79,7 +78,7 @@ public class Spidermen {
 //    }
     public List<Spiderman> sortedBy(Function<Spiderman, Comparable> function) {
         List<Spiderman> sortedItems = new ArrayList<>(spidermen);
-        Collections.sort(sortedItems, Comparator.comparing(function));
+        sortedItems.sort(Comparator.comparing(function));
         return sortedItems;
     }
     public int getSize(){

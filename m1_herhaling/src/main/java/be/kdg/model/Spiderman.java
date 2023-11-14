@@ -53,7 +53,7 @@ public class Spiderman implements Comparable<Spiderman>{
 
     //setters
     public void setRealName(String realName) {
-        if(realName.isEmpty()) {
+        if(realName == null || realName.isEmpty()) {
             throw new IllegalArgumentException("realName must not be empty");
         }else{
             this.realName = realName;
