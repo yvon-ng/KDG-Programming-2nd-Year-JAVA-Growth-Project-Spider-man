@@ -3,6 +3,7 @@ plugins {
     id 'application'
 
 }
+
 sourceCompatibility = 17
 mainClassName = 'Demo_4'
 

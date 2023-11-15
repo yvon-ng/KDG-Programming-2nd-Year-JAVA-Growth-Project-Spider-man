@@ -1,10 +1,13 @@
 package be.kdg.model;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.Comparator;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -57,9 +60,17 @@ class SpidermenTest {
 
     @Test
     public void testSortedByEarth(){
-        spidermen.sortedBy(Spiderman::getEarth);
+        List<Spiderman> spidermanList = spidermen.sortedBy(Spiderman::getEarth);
         assertAll(
-                () -> assertEquals()
-                );
+                () -> assertEquals(spidermanList.get(0), spiderman5, () -> String.format("%s zou eerste moeten zijn met earth nummer: %d", spiderman5.getRealName(), spiderman5.getEarth())),
+                () -> assertEquals(spidermanList.get(1), spiderman4, () -> String.format("%s zou tweede moeten zijn met earth nummer: %d", spiderman4.getRealName(), spiderman4.getEarth())),
+                () -> assertEquals(spidermanList.get(spidermanList.size() - 1), spiderman1, () -> String.format("%s zou laatste moeten zijn met earth nummer: %d", spiderman1.getRealName(), spiderman1.getEarth()))
+        );
+    }
+
+    @Test
+    public void testSortedByHeight() {
+        Spiderman[] spidermanList = {spiderman5, spiderman4, spiderman3, spiderman2, spiderman1};
+        assertArrayEquals(spidermanList, spidermen.sortedBy(Spiderman::getHeight).toArray(),"Er is een fout bij het sorteren van de heights");
     }
 }
