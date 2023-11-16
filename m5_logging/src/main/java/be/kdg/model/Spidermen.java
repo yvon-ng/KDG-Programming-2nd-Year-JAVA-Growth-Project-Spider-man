@@ -1,6 +1,7 @@
 package be.kdg.model;
 
 import java.util.*;
+import java.util.logging.Logger;
 
 public class Spidermen {
 
@@ -28,8 +29,11 @@ public class Spidermen {
     }
     //attributen
     private final TreeSet<Spiderman> spidermen = new TreeSet<>();
+    private Logger logger = Logger.getLogger(Spidermen.class.getName());
+
     //methodes
     public boolean add(Spiderman spiderman){
+        logger.finer(String.format("De volgende Spiderman '%s' van 'Earth-%d' werd toegevoegd in de lijst", spiderman.getRealName(), spiderman.getEarth()));
         return spidermen.add(spiderman); // maybe return op appart lijn
     }
 
@@ -39,6 +43,7 @@ public class Spidermen {
             Spiderman s = iterator.next();
             if (s.getEarth() == earth && s.getRealName().equals(realName)) {
                 iterator.remove();
+                logger.finer(String.format("Spiderman '%s' van 'Earth-%d' werd verwijderd uit de lijst", realName, earth));
                 return true;
             }
         }

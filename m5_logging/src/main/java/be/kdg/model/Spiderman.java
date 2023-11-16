@@ -56,15 +56,15 @@ public class Spiderman implements Comparable<Spiderman>{
     //setters
     public void setRealName(String realName) {
         if(realName == null || realName.isEmpty()) {
-            logger.severe(String.format("De te aanpassen naam: '%s' mag niet null zijn voor %s",realName, this.getRealName()));
-            throw new IllegalArgumentException("realName must not be empty");
+            logger.severe(String.format("Naam: \"%s\" mag niet null zijn voor Spiderman: \"%s\"", realName, this.getRealName()));
+//            throw new IllegalArgumentException("realName must not be empty");
         }else{
             this.realName = realName;
         }
     }
 
     public void setAlias(String alias) {
-        if(alias.isEmpty()) {
+        if(alias == null || alias.isEmpty()) {
             alias = "SpiderMan";
         }
         this.alias = alias;
@@ -72,18 +72,20 @@ public class Spiderman implements Comparable<Spiderman>{
 
     public void setHeight(double height) {
         if(height < 0){
-            throw new IllegalArgumentException("Height cannot be negative");
+            logger.severe(String.format("Hoogte: \"%f\" mag niet negatief zijn voor Spiderman: \"%s\"", height, this.getRealName()));
+//            throw new IllegalArgumentException("Height cannot be negative");
         }else if(height > 100){
-            throw new IllegalArgumentException("Make sure the height is meters");
+            logger.severe(String.format("Hoogte: \"%f\" moet uitgedrukt zijn in m (max waarde 100) voor Spiderman: \"%s\"", height, this.getRealName()));
+//            throw new IllegalArgumentException("Make sure the height is meters");
         }else{
             this.height = height;
-
         }
     }
 
     public void setEarth(int earth) {
         if(earth < 0){
-            throw new IllegalArgumentException("Earth number cannot be negative");
+            logger.severe(String.format("Earth: \"%d\" mag niet negatief zijn voor Spiderman: \"%s\"", earth, this.getRealName()));
+//            throw new IllegalArgumentException("Earth number cannot be negative");
         }else{
         this.earth = earth;
         }
@@ -95,11 +97,11 @@ public class Spiderman implements Comparable<Spiderman>{
 
     public void setReleaseDate(LocalDate releaseDate) {
         if(releaseDate.isAfter(LocalDate.now())){
-            throw new IllegalArgumentException("Release date cannot be in the future");
+            logger.severe(String.format("Release date: \"%s\" mag niet in de toekomst zijn voor Spiderman: \"%s\"", releaseDate, this.getRealName()));
+//            throw new IllegalArgumentException("Release date cannot be in the future");
         }else{
             this.releaseDate = releaseDate;
         }
-
     }
 
 

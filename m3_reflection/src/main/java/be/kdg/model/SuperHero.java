@@ -60,7 +60,7 @@ public class SuperHero implements Comparable<Spiderman> {
 
     @CanRun("Spider-man")
     public void setAlias(String alias) {
-        if (alias.isEmpty()) {
+        if(alias == null || alias.isEmpty()) {
             alias = "SpiderMan";
         }
         this.alias = alias;

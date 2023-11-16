@@ -3,8 +3,12 @@ plugins {
     id 'application'
 }
 
-sourceCompatibility = 17
-mainClassName = 'Demo_4'
+application{
+    sourceCompatibility = 17
+    mainClassName = 'Demo_5'
+    applicationDefaultJvmArgs = ['-Djava.util.logging.config.file=logging.properties']
+}
+
 
 group 'be.kdg.java2'
 version '1.0'

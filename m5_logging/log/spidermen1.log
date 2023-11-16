@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="windows-1252" standalone="no"?>
+<!DOCTYPE log SYSTEM "logger.dtd">
+<log>
+<record>
+  <date>2023-11-16T10:34:08.307587500Z</date>
+  <millis>1700130848307</millis>
+  <nanos>587500</nanos>
+  <sequence>0</sequence>
+  <logger>be.kdg.model.Spiderman</logger>
+  <level>SEVERE</level>
+  <class>be.kdg.model.Spiderman</class>
+  <method>setRealName</method>
+  <thread>1</thread>
+  <message>Naam: "null" mag niet null zijn voor Spiderman: "Unknown"</message>
+</record>
+<record>
+  <date>2023-11-16T10:34:08.325489200Z</date>
+  <millis>1700130848325</millis>
+  <nanos>489200</nanos>
+  <sequence>1</sequence>
+  <logger>be.kdg.model.Spiderman</logger>
+  <level>SEVERE</level>
+  <class>be.kdg.model.Spiderman</class>
+  <method>setHeight</method>
+  <thread>1</thread>
+  <message>Hoogte: "154.000000" moet uitgedrukt zijn in m (max waarde 100) voor Spiderman: "Unknown"</message>
+</record>
+<record>
+  <date>2023-11-16T10:34:08.326509Z</date>
+  <millis>1700130848326</millis>
+  <nanos>509000</nanos>
+  <sequence>2</sequence>
+  <logger>be.kdg.model.Spiderman</logger>
+  <level>SEVERE</level>
+  <class>be.kdg.model.Spiderman</class>
+  <method>setEarth</method>
+  <thread>1</thread>
+  <message>Earth: "-789" mag niet negatief zijn voor Spiderman: "Unknown"</message>
+</record>
+<record>
+  <date>2023-11-16T10:34:08.326509Z</date>
+  <millis>1700130848326</millis>
+  <nanos>509000</nanos>
+  <sequence>3</sequence>
+  <logger>be.kdg.model.Spiderman</logger>
+  <level>SEVERE</level>
+  <class>be.kdg.model.Spiderman</class>
+  <method>setReleaseDate</method>
+  <thread>1</thread>
+  <message>Release date: "7777-01-01" mag niet in de toekomst zijn voor Spiderman: "Unknown"</message>
+</record>
+<record>
+  <date>2023-11-16T10:34:08.328548900Z</date>
+  <millis>1700130848328</millis>
+  <nanos>548900</nanos>
+  <sequence>4</sequence>
+  <logger>be.kdg.model.Spidermen</logger>
+  <level>FINER</level>
+  <class>be.kdg.model.Spidermen</class>
+  <method>add</method>
+  <thread>1</thread>
+  <message>De volgende Spiderman 'Unknown' van 'Earth-0' werd toegevoegd in de lijst</message>
+</record>
+<record>
+  <date>2023-11-16T10:34:08.328548900Z</date>
+  <millis>1700130848328</millis>
+  <nanos>548900</nanos>
+  <sequence>5</sequence>
+  <logger>be.kdg.model.Spidermen</logger>
+  <level>FINER</level>
+  <class>be.kdg.model.Spidermen</class>
+  <method>add</method>
+  <thread>1</thread>
+  <message>De volgende Spiderman 'Test' van 'Earth-547' werd toegevoegd in de lijst</message>
+</record>
+<record>
+  <date>2023-11-16T10:34:08.329060300Z</date>
+  <millis>1700130848329</millis>
+  <nanos>60300</nanos>
+  <sequence>6</sequence>
+  <logger>be.kdg.model.Spidermen</logger>
+  <level>FINER</level>
+  <class>be.kdg.model.Spidermen</class>
+  <method>remove</method>
+  <thread>1</thread>
+  <message>Spiderman 'Unknown' van 'Earth-0' werd verwijderd uit de lijst</message>
+</record>
+</log>

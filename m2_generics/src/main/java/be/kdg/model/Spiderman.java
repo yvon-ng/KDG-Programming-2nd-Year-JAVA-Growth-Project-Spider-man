@@ -94,7 +94,7 @@ public class Spiderman implements Comparable<Spiderman>{
     }
 
     public void setAlias(String alias) {
-        if(alias.isEmpty()) {
+        if(alias == null || alias.isEmpty()) {
             alias = "SpiderMan";
         }
         this.alias = alias;

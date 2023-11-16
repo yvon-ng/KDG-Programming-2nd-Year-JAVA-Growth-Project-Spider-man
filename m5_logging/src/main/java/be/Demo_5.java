@@ -1,0 +1,39 @@
+package be;
+
+import be.kdg.model.Gender;
+import be.kdg.model.Spiderman;
+import be.kdg.model.Spidermen;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.time.LocalDate;
+import java.util.logging.LogManager;
+
+public class Demo_5 {
+    public static void main(String[] args) {
+        System.out.println("Current Working Directory: " + System.getProperty("user.dir"));
+        try {
+            InputStream inputStream =
+                    Demo_5.class.getResourceAsStream("/logging.properties");
+            LogManager.getLogManager().readConfiguration(inputStream);
+        }catch (IOException e) {
+            System.out.println("Couldn't find Directory or File" + e);
+        }
+
+        Spiderman spiderman = new Spiderman();
+
+        spiderman.setRealName(null);
+        spiderman.setAlias(null);
+        spiderman.setHeight(154);
+        spiderman.setEarth(-789);
+        spiderman.setReleaseDate(LocalDate.of(7777,1,1));
+        System.out.println(spiderman);
+
+        Spidermen spidermen = new Spidermen();
+
+        spidermen.add(spiderman);
+        spidermen.add(new Spiderman("Test", "Man Spider", 12.0, 547, Gender.UNKNOWN, LocalDate.now()));
+        spidermen.remove("Unknown", 0);
+
+    }
+}
