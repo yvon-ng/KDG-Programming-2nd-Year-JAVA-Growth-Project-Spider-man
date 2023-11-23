@@ -3,8 +3,10 @@ plugins {
     id 'application'
 }
 
-sourceCompatibility = 17
-mainClassName = 'Demo_3'
+application{
+    sourceCompatibility = 17
+    mainClassName = 'be.kdg.Demo_3'
+}
 
 group 'be.kdg.java2'
 version '1.0'

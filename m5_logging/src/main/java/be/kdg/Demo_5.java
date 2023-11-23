@@ -1,4 +1,4 @@
-package be;
+package be.kdg;
 
 import be.kdg.model.Gender;
 import be.kdg.model.Spiderman;
@@ -7,14 +7,15 @@ import be.kdg.model.Spidermen;
 import java.io.IOException;
 import java.io.InputStream;
 import java.time.LocalDate;
+import java.util.ArrayList;
+
 import java.util.logging.LogManager;
 
 public class Demo_5 {
     public static void main(String[] args) {
         System.out.println("Current Working Directory: " + System.getProperty("user.dir"));
         try {
-            InputStream inputStream =
-                    Demo_5.class.getResourceAsStream("/logging.properties");
+            InputStream inputStream = Demo_5.class.getResourceAsStream("/mylogging.properties");
             LogManager.getLogManager().readConfiguration(inputStream);
         }catch (IOException e) {
             System.out.println("Couldn't find Directory or File" + e);
@@ -29,7 +30,8 @@ public class Demo_5 {
         spiderman.setReleaseDate(LocalDate.of(7777,1,1));
         System.out.println(spiderman);
 
-        Spidermen spidermen = new Spidermen();
+
+        Spidermen spidermen = new Spidermen(new ArrayList<>());//check
 
         spidermen.add(spiderman);
         spidermen.add(new Spiderman("Test", "Man Spider", 12.0, 547, Gender.UNKNOWN, LocalDate.now()));

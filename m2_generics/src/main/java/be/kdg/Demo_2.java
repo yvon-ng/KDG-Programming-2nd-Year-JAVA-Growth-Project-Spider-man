@@ -27,7 +27,6 @@ public class Demo_2 {
         System.out.println("Size na dequeue: " + myQueue.getSize());
 
         var random = new Random();
-        Data.fillData();
         var spidermanQueue = new PriorityQueue<Spiderman>();
         for (Spiderman sp : Data.getData()) {
             spidermanQueue.enqueue(sp,random.nextInt(1,  6));

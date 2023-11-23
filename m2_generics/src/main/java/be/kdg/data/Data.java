@@ -30,11 +30,12 @@ public class Data {
             new Spiderman("Peter Parker", "Spider-Noir", 1.78d, 90214, Gender.MAN, LocalDate.of(2008, Month.DECEMBER, 17))
     };
 
-    public static void fillData(){
+    private static void fillData(){
         list.addAll(Arrays.asList(spidermen));
     }
 
     public static List<Spiderman> getData(){
+        fillData();
         return list;
     }
 }

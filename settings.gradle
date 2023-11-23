@@ -6,4 +6,5 @@ include 'm3_reflection:m4_streams'
 findProject(':m3_reflection:m4_streams')?.name = 'm4_streams'
 include 'm4_streams'
 include 'm5_logging'
+include 'm6_persistentie'
 

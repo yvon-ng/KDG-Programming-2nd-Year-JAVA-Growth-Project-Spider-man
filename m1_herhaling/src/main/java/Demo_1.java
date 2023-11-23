@@ -7,8 +7,7 @@ import java.time.LocalDate;
 
 public class Demo_1 {
     public static void main(String[] args) {
-        Spidermen spidermen = new Spidermen();
-        Data.fillData();
+        Spidermen spidermen = new Spidermen(Data.getData());
 
         Spiderman spidermanDubbel = new Spiderman("Ben Reilly","Scarlet Spider",45.24d,94, Gender.UNKNOWN, LocalDate.now());
         Spiderman spidermanUnkown = new Spiderman();
@@ -16,10 +15,6 @@ public class Demo_1 {
         //illegal arguments testing / exceptions testing
         Spiderman spidermanIllegalExceptionTesting = new Spiderman("Von","9",100,4045,Gender.UNKNOWN,LocalDate.now());
 
-        //add all spidermen(Data) to the list
-        for (int i = 0; i < Data.getData().size(); i++) {
-            spidermen.add(Data.getData().get(i));
-        }
         spidermen.add(spidermanDubbel);
         spidermen.add(spidermanUnkown);
         spidermen.add(spidermanIllegalExceptionTesting);

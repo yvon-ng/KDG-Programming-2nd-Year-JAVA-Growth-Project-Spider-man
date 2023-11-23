@@ -1,10 +1,12 @@
 package be.kdg.model;
 
+import be.kdg.data.Data;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
@@ -30,7 +32,7 @@ class SpidermenTest {
         spiderman4 = new Spiderman("Yshean Lauren", "Man-Spider", 1.32,
                 1, Gender.MAN, LocalDate.of(2018,9,18));
         spiderman5 = new Spiderman();
-        spidermen = new Spidermen();
+        spidermen = new Spidermen(new ArrayList<>());
         spidermen.add(spiderman1);
         spidermen.add(spiderman2);
         spidermen.add(spiderman3);

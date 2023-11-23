@@ -2,9 +2,9 @@
 <!DOCTYPE log SYSTEM "logger.dtd">
 <log>
 <record>
-  <date>2023-11-16T10:36:12.507398900Z</date>
-  <millis>1700130972507</millis>
-  <nanos>398900</nanos>
+  <date>2023-11-23T10:24:04.427161100Z</date>
+  <millis>1700735044427</millis>
+  <nanos>161100</nanos>
   <sequence>0</sequence>
   <logger>be.kdg.model.Spiderman</logger>
   <level>SEVERE</level>
@@ -14,9 +14,9 @@
   <message>Naam: "null" mag niet null zijn voor Spiderman: "Unknown"</message>
 </record>
 <record>
-  <date>2023-11-16T10:36:12.525264100Z</date>
-  <millis>1700130972525</millis>
-  <nanos>264100</nanos>
+  <date>2023-11-23T10:24:04.445625100Z</date>
+  <millis>1700735044445</millis>
+  <nanos>625100</nanos>
   <sequence>1</sequence>
   <logger>be.kdg.model.Spiderman</logger>
   <level>SEVERE</level>
@@ -26,9 +26,9 @@
   <message>Hoogte: "154.000000" moet uitgedrukt zijn in m (max waarde 100) voor Spiderman: "Unknown"</message>
 </record>
 <record>
-  <date>2023-11-16T10:36:12.525771500Z</date>
-  <millis>1700130972525</millis>
-  <nanos>771500</nanos>
+  <date>2023-11-23T10:24:04.446626800Z</date>
+  <millis>1700735044446</millis>
+  <nanos>626800</nanos>
   <sequence>2</sequence>
   <logger>be.kdg.model.Spiderman</logger>
   <level>SEVERE</level>
@@ -38,9 +38,9 @@
   <message>Earth: "-789" mag niet negatief zijn voor Spiderman: "Unknown"</message>
 </record>
 <record>
-  <date>2023-11-16T10:36:12.525771500Z</date>
-  <millis>1700130972525</millis>
-  <nanos>771500</nanos>
+  <date>2023-11-23T10:24:04.446626800Z</date>
+  <millis>1700735044446</millis>
+  <nanos>626800</nanos>
   <sequence>3</sequence>
   <logger>be.kdg.model.Spiderman</logger>
   <level>SEVERE</level>
@@ -50,9 +50,9 @@
   <message>Release date: "7777-01-01" mag niet in de toekomst zijn voor Spiderman: "Unknown"</message>
 </record>
 <record>
-  <date>2023-11-16T10:36:12.527860600Z</date>
-  <millis>1700130972527</millis>
-  <nanos>860600</nanos>
+  <date>2023-11-23T10:24:04.448632400Z</date>
+  <millis>1700735044448</millis>
+  <nanos>632400</nanos>
   <sequence>4</sequence>
   <logger>be.kdg.model.Spidermen</logger>
   <level>FINER</level>
@@ -62,9 +62,9 @@
   <message>De volgende Spiderman 'Unknown' van 'Earth-0' werd toegevoegd in de lijst</message>
 </record>
 <record>
-  <date>2023-11-16T10:36:12.527860600Z</date>
-  <millis>1700130972527</millis>
-  <nanos>860600</nanos>
+  <date>2023-11-23T10:24:04.448632400Z</date>
+  <millis>1700735044448</millis>
+  <nanos>632400</nanos>
   <sequence>5</sequence>
   <logger>be.kdg.model.Spidermen</logger>
   <level>FINER</level>
@@ -74,9 +74,9 @@
   <message>De volgende Spiderman 'Test' van 'Earth-547' werd toegevoegd in de lijst</message>
 </record>
 <record>
-  <date>2023-11-16T10:36:12.528370300Z</date>
-  <millis>1700130972528</millis>
-  <nanos>370300</nanos>
+  <date>2023-11-23T10:24:04.449688300Z</date>
+  <millis>1700735044449</millis>
+  <nanos>688300</nanos>
   <sequence>6</sequence>
   <logger>be.kdg.model.Spidermen</logger>
   <level>FINER</level>

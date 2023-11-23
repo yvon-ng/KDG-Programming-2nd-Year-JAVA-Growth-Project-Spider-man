@@ -2,57 +2,57 @@
 <!DOCTYPE log SYSTEM "logger.dtd">
 <log>
 <record>
-  <date>2023-11-16T10:32:52.737870400Z</date>
-  <millis>1700130772737</millis>
-  <nanos>870400</nanos>
+  <date>2023-11-23T10:18:08.500011400Z</date>
+  <millis>1700734688500</millis>
+  <nanos>11400</nanos>
   <sequence>0</sequence>
   <logger>be.kdg.model.Spiderman</logger>
   <level>SEVERE</level>
   <class>be.kdg.model.Spiderman</class>
   <method>setRealName</method>
   <thread>1</thread>
-  <message>Naam: 'null' mag niet null zijn voor Spiderman: 'Unknown'</message>
+  <message>Naam: "null" mag niet null zijn voor Spiderman: "Unknown"</message>
 </record>
 <record>
-  <date>2023-11-16T10:32:52.755385200Z</date>
-  <millis>1700130772755</millis>
-  <nanos>385200</nanos>
+  <date>2023-11-23T10:18:08.517112200Z</date>
+  <millis>1700734688517</millis>
+  <nanos>112200</nanos>
   <sequence>1</sequence>
   <logger>be.kdg.model.Spiderman</logger>
   <level>SEVERE</level>
   <class>be.kdg.model.Spiderman</class>
   <method>setHeight</method>
   <thread>1</thread>
-  <message>Hoogte: '154.000000' moet uitgedrukt zijn in m (max waarde 100) voor Spiderman: "Unknown"</message>
+  <message>Hoogte: "154.000000" moet uitgedrukt zijn in m (max waarde 100) voor Spiderman: "Unknown"</message>
 </record>
 <record>
-  <date>2023-11-16T10:32:52.755895100Z</date>
-  <millis>1700130772755</millis>
-  <nanos>895100</nanos>
+  <date>2023-11-23T10:18:08.518114600Z</date>
+  <millis>1700734688518</millis>
+  <nanos>114600</nanos>
   <sequence>2</sequence>
   <logger>be.kdg.model.Spiderman</logger>
   <level>SEVERE</level>
   <class>be.kdg.model.Spiderman</class>
   <method>setEarth</method>
   <thread>1</thread>
-  <message>Earth: '-789' mag niet negatief zijn voor Spiderman: "Unknown"</message>
+  <message>Earth: "-789" mag niet negatief zijn voor Spiderman: "Unknown"</message>
 </record>
 <record>
-  <date>2023-11-16T10:32:52.756445500Z</date>
-  <millis>1700130772756</millis>
-  <nanos>445500</nanos>
+  <date>2023-11-23T10:18:08.518114600Z</date>
+  <millis>1700734688518</millis>
+  <nanos>114600</nanos>
   <sequence>3</sequence>
   <logger>be.kdg.model.Spiderman</logger>
   <level>SEVERE</level>
   <class>be.kdg.model.Spiderman</class>
   <method>setReleaseDate</method>
   <thread>1</thread>
-  <message>Release date: '7777-01-01' mag niet in de toekomst zijn voor Spiderman: 'Unknown'</message>
+  <message>Release date: "7777-01-01" mag niet in de toekomst zijn voor Spiderman: "Unknown"</message>
 </record>
 <record>
-  <date>2023-11-16T10:32:52.759108700Z</date>
-  <millis>1700130772759</millis>
-  <nanos>108700</nanos>
+  <date>2023-11-23T10:18:08.519116900Z</date>
+  <millis>1700734688519</millis>
+  <nanos>116900</nanos>
   <sequence>4</sequence>
   <logger>be.kdg.model.Spidermen</logger>
   <level>FINER</level>
@@ -62,9 +62,9 @@
   <message>De volgende Spiderman 'Unknown' van 'Earth-0' werd toegevoegd in de lijst</message>
 </record>
 <record>
-  <date>2023-11-16T10:32:52.759627300Z</date>
-  <millis>1700130772759</millis>
-  <nanos>627300</nanos>
+  <date>2023-11-23T10:18:08.520197400Z</date>
+  <millis>1700734688520</millis>
+  <nanos>197400</nanos>
   <sequence>5</sequence>
   <logger>be.kdg.model.Spidermen</logger>
   <level>FINER</level>
@@ -74,9 +74,9 @@
   <message>De volgende Spiderman 'Test' van 'Earth-547' werd toegevoegd in de lijst</message>
 </record>
 <record>
-  <date>2023-11-16T10:32:52.760136500Z</date>
-  <millis>1700130772760</millis>
-  <nanos>136500</nanos>
+  <date>2023-11-23T10:18:08.520197400Z</date>
+  <millis>1700734688520</millis>
+  <nanos>197400</nanos>
   <sequence>6</sequence>
   <logger>be.kdg.model.Spidermen</logger>
   <level>FINER</level>

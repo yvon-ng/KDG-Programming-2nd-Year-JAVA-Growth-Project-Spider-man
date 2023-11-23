@@ -27,9 +27,14 @@ public class Spidermen {
             return o1.getReleaseDate().compareTo(o2.getReleaseDate());
         }
     }
+
     //attributen
-    private final TreeSet<Spiderman> spidermen = new TreeSet<>();
+    private final TreeSet<Spiderman> spidermen;
     private Logger logger = Logger.getLogger(Spidermen.class.getName());
+
+    public Spidermen(List<Spiderman> spidermanList) {
+        spidermen = new TreeSet<>(spidermanList);
+    }
 
     //methodes
     public boolean add(Spiderman spiderman){

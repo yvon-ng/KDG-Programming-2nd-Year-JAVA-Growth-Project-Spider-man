@@ -12,7 +12,7 @@ import java.util.List;
 public class Data {
     static List<Spiderman> list = new ArrayList<>();
 
-    static Spiderman[] spidermen = {
+    private static Spiderman[] spidermen = {
             new Spiderman("Peter Parker", "Spider-Man", 1.77d, 1610, Gender.MAN, LocalDate.of(1962, Month.AUGUST, 31)),
             new Spiderman("Peter B. Parker", "Spider-Man", 1.78d, 616, Gender.MAN, LocalDate.of(2018, Month.DECEMBER, 14)),
             new Spiderman("Peter Parker", "The Amazing Spider-Man", 1.78d, 120703, Gender.MAN, LocalDate.of(2012, Month.JULY, 4)),
@@ -30,11 +30,12 @@ public class Data {
             new Spiderman("Peter Parker", "Spider-Noir", 1.78d, 90214, Gender.MAN, LocalDate.of(2008, Month.DECEMBER, 17))
     };
 
-    public static void fillData(){
+    private static void fillData(){
         list.addAll(Arrays.asList(spidermen));
     }
 
     public static List<Spiderman> getData(){
+        fillData();
         return list;
     }
 }

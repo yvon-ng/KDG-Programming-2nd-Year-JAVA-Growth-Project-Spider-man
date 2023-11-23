@@ -5,7 +5,7 @@ plugins {
 
 application{
     sourceCompatibility = 17
-    mainClassName = 'Demo_5'
+    mainClassName = 'be.kdg.Demo_5'
     applicationDefaultJvmArgs = ['-Djava.util.logging.config.file=logging.properties']
 }
 
