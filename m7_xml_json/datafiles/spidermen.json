@@ -1,0 +1,124 @@
+{
+  "spidermen": [
+    {
+      "realName": "Peter Parker",
+      "alias": "Spider-Man",
+      "height": 1.77,
+      "earth": 1610,
+      "gender": "MAN",
+      "releaseDate": "1962-08-31"
+    },
+    {
+      "realName": "Peter B. Parker",
+      "alias": "Spider-Man",
+      "height": 1.78,
+      "earth": 616,
+      "gender": "MAN",
+      "releaseDate": "2018-12-14"
+    },
+    {
+      "realName": "Peter Parker",
+      "alias": "The Amazing Spider-Man",
+      "height": 1.78,
+      "earth": 120703,
+      "gender": "MAN",
+      "releaseDate": "2012-07-04"
+    },
+    {
+      "realName": "Peter Parker",
+      "alias": "Friendly Neighborhood Spider-Man",
+      "height": 1.75,
+      "earth": 96283,
+      "gender": "MAN",
+      "releaseDate": "2002-04-26"
+    },
+    {
+      "realName": "Peter Benjamin Parker",
+      "alias": "MCU Spider-man",
+      "height": 1.7,
+      "earth": 199999,
+      "gender": "MAN",
+      "releaseDate": "2016-04-12"
+    },
+    {
+      "realName": "Jessica Miriam Drew",
+      "alias": "Spider-Woman",
+      "height": 1.78,
+      "earth": 616,
+      "gender": "WOMAN",
+      "releaseDate": "1976-11-09"
+    },
+    {
+      "realName": "Gwendolyn Maxine Stacy",
+      "alias": "Spider-Gwen",
+      "height": 1.64,
+      "earth": 65,
+      "gender": "WOMAN",
+      "releaseDate": "2014-09-17"
+    },
+    {
+      "realName": "Miles Morales",
+      "alias": "Spider-Man",
+      "height": 1.7,
+      "earth": 1610,
+      "gender": "MAN",
+      "releaseDate": "2011-07-06"
+    },
+    {
+      "realName": "Miguel O\u0027Hara",
+      "alias": "Spider-Man 2099",
+      "height": 2.1,
+      "earth": 928,
+      "gender": "MAN",
+      "releaseDate": "1992-06-09"
+    },
+    {
+      "realName": "Ben Reilly",
+      "alias": "Scarlet Spider",
+      "height": 1.78,
+      "earth": 94,
+      "gender": "MAN",
+      "releaseDate": "1975-10-01"
+    },
+    {
+      "realName": "Peni Parker",
+      "alias": "SP\\\\dr",
+      "height": 1.49,
+      "earth": 14512,
+      "gender": "WOMAN",
+      "releaseDate": "2014-10-31"
+    },
+    {
+      "realName": "Hobie Brown",
+      "alias": "Spider-Punk",
+      "height": 1.8,
+      "earth": 138,
+      "gender": "MAN",
+      "releaseDate": "2015-01-15"
+    },
+    {
+      "realName": "Cindy Moon",
+      "alias": "Silk",
+      "height": 1.7,
+      "earth": 616,
+      "gender": "WOMAN",
+      "releaseDate": "2014-04-18"
+    },
+    {
+      "realName": "Peter Porker",
+      "alias": "Spider-Ham",
+      "height": 1.57,
+      "earth": 8311,
+      "gender": "UNKNOWN",
+      "releaseDate": "1983-11-21"
+    },
+    {
+      "realName": "Peter Parker",
+      "alias": "Spider-Noir",
+      "height": 1.78,
+      "earth": 90214,
+      "gender": "MAN",
+      "releaseDate": "2008-12-17"
+    }
+  ]
+}

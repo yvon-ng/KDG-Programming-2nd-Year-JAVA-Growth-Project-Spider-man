@@ -1,7 +1,11 @@
 package be.kdg.model;
 
+import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlRootElement;
+
 import java.util.*;
 
+@XmlRootElement
 public class Spidermen {
 
     //inner classes
@@ -28,10 +32,18 @@ public class Spidermen {
     }
 
     //attributen
-    private final TreeSet<Spiderman> spidermen;
+    private ArrayList<Spiderman> spidermen;
+
+    public Spidermen() {
+    }
 
     public Spidermen(List<Spiderman> spidermanList) {
-        spidermen = new TreeSet<>(spidermanList);
+        spidermen = new ArrayList<>(spidermanList);
+    }
+
+    @XmlElement(name = "spiderman")
+    public void setSpidermen(ArrayList<Spiderman> spidermen) {
+        this.spidermen = spidermen;
     }
 
     //methodes
@@ -82,7 +94,9 @@ public class Spidermen {
         return spidermen.size();
     }
 
-    public TreeSet<Spiderman> getSpidermen() {
+    public ArrayList<Spiderman> getSpidermen() {
         return spidermen;
     }
+
+
 }

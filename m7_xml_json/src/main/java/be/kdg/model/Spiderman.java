@@ -1,8 +1,17 @@
 package be.kdg.model;
 
+import be.kdg.parsing.LocalDateXmlAdapter;
+import com.google.gson.annotations.SerializedName;
+import jakarta.xml.bind.annotation.XmlAttribute;
+import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlRootElement;
+import jakarta.xml.bind.annotation.XmlType;
+import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
 import java.time.LocalDate;
 import java.util.Objects;
 
+@XmlType(propOrder = {"realName", "alias", "height", "earth", "gender"})
 public class Spiderman implements Comparable<Spiderman>{
 
     //attributen
@@ -52,6 +61,7 @@ public class Spiderman implements Comparable<Spiderman>{
     }
 
     //setters
+    @XmlElement(name = "real-name")
     public void setRealName(String realName) {
         if(realName == null || realName.isEmpty()) {
             throw new IllegalArgumentException("realName must not be empty");
@@ -90,6 +100,8 @@ public class Spiderman implements Comparable<Spiderman>{
         this.gender = gender;
     }
 
+    @XmlAttribute(name = "release-date")
+    @XmlJavaTypeAdapter(LocalDateXmlAdapter.class)
     public void setReleaseDate(LocalDate releaseDate) {
         if(releaseDate.isAfter(LocalDate.now())){
             throw new IllegalArgumentException("Release date cannot be in the future");

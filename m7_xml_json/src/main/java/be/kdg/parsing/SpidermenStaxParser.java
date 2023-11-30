@@ -9,7 +9,6 @@ import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamWriter;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 
 public class SpidermenStaxParser {
@@ -21,7 +20,7 @@ public class SpidermenStaxParser {
         try {
             FileWriter fileWriter = new FileWriter(path, StandardCharsets.UTF_8);
             XMLStreamWriter streamWriter = XMLOutputFactory.newInstance().createXMLStreamWriter(fileWriter);
-            writer = new IndentingXMLStreamWriter(streamWriter);
+            this.writer = new IndentingXMLStreamWriter(streamWriter);
         } catch (IOException | XMLStreamException e) {
             throw new RuntimeException(e);
         }
@@ -46,8 +45,8 @@ public class SpidermenStaxParser {
             try {
                 writer.writeStartElement("spiderman");
 
-                writer.writeAttribute("ReleaseDate", spiderman.getReleaseDate().toString());
-                writer.writeStartElement("realname");
+                writer.writeAttribute("release-date", spiderman.getReleaseDate().toString());
+                writer.writeStartElement("real-name");
                 writer.writeCharacters(spiderman.getRealName());
                 writer.writeEndElement(); //realname
                 writer.writeStartElement("alias");
