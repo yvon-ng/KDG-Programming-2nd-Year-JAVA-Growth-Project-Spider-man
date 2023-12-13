@@ -16,7 +16,7 @@ public class SpidermenGsonParser {
 
     public static void writeJson(Spidermen spidermen, String fileName) {
         Gson gson = setupGson(gsonBuilder);
-        String jsonString = gson.toJson(spidermen); //TODO vraag meneer of spider.getspidermen() Zie groeiproject
+        String jsonString = gson.toJson(spidermen); //kan zijn spider.getspidermen() Zie groeiproject
         try {
             Formatter formatter = new Formatter(fileName);
             formatter.format(jsonString);

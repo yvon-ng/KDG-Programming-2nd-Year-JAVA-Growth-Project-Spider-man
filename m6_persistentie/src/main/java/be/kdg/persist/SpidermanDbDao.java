@@ -91,7 +91,6 @@ public class SpidermanDbDao implements SpidermanDao {
             convertSpiderman(spiderman, prep);
             prep.setInt(7, spiderman.getId());
             prep.executeUpdate();
-            //TODO vraag sluit alle preparedstatement connection want blijft open? dit is toch niet meer nodig door special try catch
             return true;
         } catch (SQLException e) {
             logger.severe("ERROR: Couldn't update spiderman: " + e.getMessage());

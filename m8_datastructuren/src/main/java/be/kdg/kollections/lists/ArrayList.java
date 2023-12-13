@@ -1,0 +1,89 @@
+package be.kdg.kollections.lists;
+
+public class ArrayList<E> implements List<E> {
+    private static final int INITIAL_CAPACITY = 10;
+    private Object[] elements;
+    private int size;
+
+    public ArrayList() {
+        elements = new Object[INITIAL_CAPACITY];
+        size = 0;
+    }
+
+    @Override
+    public boolean remove(E element) {
+        return false;
+    }
+
+    @Override
+    public boolean contains(E element) {
+        return false;
+    }
+
+    @Override
+    public int indexOf(E element) {
+        return 0;
+    }
+
+    private void expand() {
+        int newCapacity = elements.length * 2;
+        Object[] newElements = new Object[newCapacity];
+        System.arraycopy(elements, 0, newElements, 0, size);
+        elements = newElements;
+    }
+
+    @Override
+    public void add(int index, E element) {
+        if (index > this.size || index < 0) {
+            throw new IndexOutOfBoundsException("index: " + index + ", size: " + size);
+        }
+        if (size == elements.length) {
+            expand();
+        }
+
+        System.arraycopy(elements, index, elements, index + 1, size - index); //shift elementen naar rechts om plaats te maken
+        elements[index] = element; //voeg element toe
+        size++; // +1 omdat je een element heb toegevoegd aan de lijst
+    }
+
+    @Override
+    public void add(E element) {
+        add(size, element);
+    }
+
+    @Override
+    public void set(int index, E element) {
+        if (index > this.size || index < 0) {
+            throw new IndexOutOfBoundsException("index: " + index + ", size: " + size);
+        }
+        elements[index] = element;
+    }
+
+    @Override
+    public int size() {
+        return size;
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public E remove(int index) {
+        if (index >= this.size || index < 0) {
+            throw new IndexOutOfBoundsException("index: " + index + ", size: " + size);
+        }
+        E oldValue = (E) elements[index];
+        for (int i = index; i < size - 1; i++) {
+            elements[i] = elements[i + 1];
+        }
+        size--;
+        return oldValue;
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public E get(int index) {
+        if (index >= this.size || index < 0) {
+            throw new IndexOutOfBoundsException("index: " + index + ", size: " + size);
+        }
+        return (E) elements[index];
+    }
+}

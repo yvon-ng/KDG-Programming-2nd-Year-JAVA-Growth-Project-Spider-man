@@ -2,6 +2,7 @@ package be.kdg.parsing;
 
 import be.kdg.data.Data;
 import be.kdg.model.Spidermen;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -9,14 +10,14 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class ParserTest {
 
-    private Spidermen spidermen;
+    private static Spidermen spidermen;
 
-    //TODO vraag mnr fout in in de groeiproject?
-    // data wordt dubbel geschreven in de files door beforeEach
-    // - afhankelijk van hoeveel testen er zijn. Quick fix: beforeAll
-    @BeforeEach
-    public void setup(){
-        spidermen = new Spidermen(Data.getData()); //TODO vraag meneer als je alles runt, is staxxml dubbel data (wss door before each)
+    // vraag mnr of er een fout in de groeiproject zit?
+    // data wordt dubbel geschreven in de files door beforeEach,
+    // afhankelijk van hoeveel testen er zijn. Quick fix: beforeAll
+    @BeforeAll
+    public static void setup(){
+        spidermen = new Spidermen(Data.getData());
     }
 
     @Test

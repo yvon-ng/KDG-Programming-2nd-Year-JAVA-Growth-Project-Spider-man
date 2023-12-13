@@ -9,7 +9,6 @@ application{
     applicationDefaultJvmArgs = ['-Djava.util.logging.config.file=logging.properties']
 }
 
-
 group 'be.kdg.java2'
 version '1.0'
 
