@@ -2,8 +2,8 @@ package be.kdg.model;
 
 import java.time.LocalDate;
 
+//check m1_herhaling for more code comments
 public class Spiderman extends SuperHero {
-
 
     //constructors
     public Spiderman(){

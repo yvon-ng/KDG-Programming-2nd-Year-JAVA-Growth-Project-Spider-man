@@ -13,7 +13,9 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+//test class for multi class
 class SpidermenTest {
+    //Voorzie vijf testobjecten van de basisklasse en één multiobject als private attributen
     private Spiderman spiderman1;
     private Spiderman spiderman2;
     private Spiderman spiderman3;
@@ -23,6 +25,7 @@ class SpidermenTest {
 
     @BeforeEach
     void setUp() {
+        //De 5 basisobjecten te vullen met testgegevens en vervolgens aan het multiobject toevoegen
         spiderman1 = new Spiderman("Shaden Ng", "Pinoy-spider", 1.73,
                 91518, Gender.MAN, LocalDate.of(2004,9,9));
         spiderman2 = new Spiderman("Trishalyn Panis", "Spider-maramba", 1.58954,
@@ -42,6 +45,7 @@ class SpidermenTest {
 
     @Test
     public void testAdd(){
+        //Voorzie een methode om het toevoegen uit te testen. Check zeker ook op dubbels!
         Spiderman spidermanToAdd = new Spiderman("Vonak", "Gagamboy", 1.80,
                 80085, Gender.UNKNOWN, LocalDate.of(1144,1,21));
 
@@ -51,6 +55,8 @@ class SpidermenTest {
 
     @Test
     public void testRemove(){
+        //Voorzie een methode om het verwijderen uit te proberen. Doe dat door voor en na de size te
+        //checken. Test zeker ook het verwijderen van een niet-bestaand object!
         int spidermanToRemoveEarth = 0;
         String spidermanToRemoveName = "Unknown";
         int sizeBeforeRemove = spidermen.getSize();
@@ -62,6 +68,8 @@ class SpidermenTest {
 
     @Test
     public void testSortedByEarth(){
+        //Voorzie een methode om het sorteren te testen. Gebruik assertAll om een 3-tal posities te
+        //controleren.
         List<Spiderman> spidermanList = spidermen.sortedBy(Spiderman::getEarth);
         assertAll(
                 () -> assertEquals(spidermanList.get(0), spiderman5, () -> String.format("%s zou eerste moeten zijn met earth nummer: %d", spiderman5.getRealName(), spiderman5.getEarth())),
@@ -72,6 +80,8 @@ class SpidermenTest {
 
     @Test
     public void testSortedByHeight() {
+        //Voorzie nog een methode om het sorteren op een ander criterium te testen. Maak een array met
+        //daarin de 5 basisobjecten in de juiste volgorde.
         Spiderman[] spidermanList = {spiderman5, spiderman4, spiderman3, spiderman2, spiderman1};
         assertArrayEquals(spidermanList, spidermen.sortedBy(Spiderman::getHeight).toArray(),"Er is een fout bij het sorteren van de heights");
     }

@@ -3,9 +3,10 @@ package be.kdg.model;
 import java.time.LocalDate;
 import java.util.Objects;
 
+//Base class
 public class Spiderman implements Comparable<Spiderman>{
 
-    //attributen
+    //attributes
     private String realName, alias;
     private double height;
     private int earth;
@@ -61,6 +62,7 @@ public class Spiderman implements Comparable<Spiderman>{
     }
 
     public void setAlias(String alias) {
+        //assign default alias when empty
         if(alias == null || alias.isEmpty()) {
             alias = "SpiderMan";
         }
@@ -74,7 +76,6 @@ public class Spiderman implements Comparable<Spiderman>{
             throw new IllegalArgumentException("Make sure the height is meters");
         }else{
             this.height = height;
-
         }
     }
 
@@ -96,12 +97,12 @@ public class Spiderman implements Comparable<Spiderman>{
         }else{
             this.releaseDate = releaseDate;
         }
-
     }
 
 
     @Override
     public boolean equals(Object o) {
+        //Spidermen are the same when their earth number AND their realName are the same
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Spiderman spiderman = (Spiderman) o;

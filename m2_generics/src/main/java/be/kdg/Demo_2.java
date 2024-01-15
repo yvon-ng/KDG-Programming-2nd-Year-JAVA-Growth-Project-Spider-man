@@ -26,6 +26,9 @@ public class Demo_2 {
         }
         System.out.println("Size na dequeue: " + myQueue.getSize());
 
+        //Maak een PriorityQueue met elementen van de basisklasse. Gebruik de klasse Data om elementen aan de
+        //PriorityQueue toe te voegen en geef telkens als prioriteit een randomwaarde mee (1 tem 5).
+        //Probeer alle functionaliteiten uit!
         var random = new Random();
         var spidermanQueue = new PriorityQueue<Spiderman>();
         for (Spiderman sp : Data.getData()) {
@@ -45,5 +48,7 @@ public class Demo_2 {
         }
         System.out.println("\nSize na dequeue: " + spidermanQueue.getSize());
         System.out.println(spidermanQueue);
+
+        //vervang in de main van Demo_2 alle declaraties door het keyword var.
     }
 }

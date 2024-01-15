@@ -10,19 +10,39 @@ public class ArrayList<E> implements List<E> {
         size = 0;
     }
 
+    public ArrayList(int capacity) {
+        elements = new Object[capacity];
+        size = 0;
+    }
+
     @Override
     public boolean remove(E element) {
-        return false;
+        int index = indexOf(element);
+        if(index != -1){
+            remove(index);
+            return true;
+        }
+        return false; //element is niet in de lijst
     }
 
     @Override
     public boolean contains(E element) {
-        return false;
+        for (int i = 0; i < size; i++) {
+            if(element.equals(elements[i])){
+                return true;
+            }
+        }
+    return false; //element is niet in de lijst
     }
 
     @Override
     public int indexOf(E element) {
-        return 0;
+        for(int i = 0; i < size; i++) {
+            if(element.equals(elements[i])) {
+                return i;
+            }
+        }
+        return -1; // element is niet in de lijst
     }
 
     private void expand() {
@@ -74,6 +94,7 @@ public class ArrayList<E> implements List<E> {
         for (int i = index; i < size - 1; i++) {
             elements[i] = elements[i + 1];
         }
+        elements[size - 1] = null;
         size--;
         return oldValue;
     }

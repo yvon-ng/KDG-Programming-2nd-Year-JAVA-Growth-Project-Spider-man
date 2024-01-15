@@ -10,4 +10,6 @@ include 'm6_persistentie'
 include 'm7_xml_json'
 include 'm8_datastructuren'
 include 'm8_datastructuren'
+include 'm9_threads'
+include 'm10_dependency'
 

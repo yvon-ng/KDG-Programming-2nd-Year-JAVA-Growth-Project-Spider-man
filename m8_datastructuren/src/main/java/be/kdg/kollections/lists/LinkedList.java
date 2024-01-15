@@ -1,5 +1,7 @@
 package be.kdg.kollections.lists;
 
+import be.kdg.kollections.Kollections;
+
 public class LinkedList<E> implements List<E> {
 
     static class Node<V> {
@@ -110,7 +112,13 @@ public class LinkedList<E> implements List<E> {
 
     @Override
     public int indexOf(E element) {
-//        Kollections.lineairSearch(, E); //TODO
-    return 1;
+        Node<E> cuurentNode = root;
+        for (int i = 0; i < size; i++) {
+            if (cuurentNode.value.equals(element)) {
+                return i;
+            }
+            cuurentNode = cuurentNode.next;
+        }
+    return -1; //element is niet in de lijst
     }
 }

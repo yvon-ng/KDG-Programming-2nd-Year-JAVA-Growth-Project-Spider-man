@@ -4,6 +4,9 @@ import be.kdg.kollections.lists.ArrayList;
 import be.kdg.kollections.Kollections;
 import be.kdg.kollections.lists.LinkedList;
 import be.kdg.kollections.lists.List;
+import be.kdg.kollections.maps.HashMap;
+import be.kdg.kollections.maps.ListMap;
+import be.kdg.kollections.maps.Map;
 import be.kdg.model.Gender;
 import be.kdg.model.Spiderman;
 import be.kdg.model.SpidermanFactory;
@@ -19,19 +22,6 @@ public class PerformanceTester {
         for (int i = 0; i < n; i++) {
             myList.add(SpidermanFactory.newRandomSpiderman());
         }
-        //TODO test spidermanlist
-        Spiderman spiderman1 = SpidermanFactory.newFilledSpiderman("Peter B. Parker", "Spider-Man", 1.78d, 616, Gender.MAN, LocalDate.of(2018, Month.DECEMBER, 14));
-        Spiderman spiderman2 = SpidermanFactory.newFilledSpiderman("Gwendolyn Maxine Stacy", "Spider-Gwen", 1.64d, 65, Gender.WOMAN, LocalDate.of(2014, Month.SEPTEMBER, 17));
-        Spiderman spiderman3 = SpidermanFactory.newFilledSpiderman("Cindy Moon", "Silk", 1.70d, 616, Gender.WOMAN, LocalDate.of(2014, Month.APRIL, 18));
-        Spiderman spiderman4 = SpidermanFactory.newFilledSpiderman("Peter Parker", "Spider-Noir", 1.78d, 90214, Gender.MAN, LocalDate.of(2008, Month.DECEMBER, 17));
-        Spiderman spiderman5 = SpidermanFactory.newFilledSpiderman("Ben Reilly", "Scarlet Spider", 1.78d, 94, Gender.MAN, LocalDate.of(1975, Month.OCTOBER, 1));
-
-        be.kdg.kollections.lists.List<Spiderman> filledSpidermanList = new be.kdg.kollections.lists.LinkedList<>();
-        filledSpidermanList.add(spiderman1);
-        filledSpidermanList.add(spiderman2);
-        filledSpidermanList.add(spiderman3);
-        filledSpidermanList.add(spiderman4);
-        filledSpidermanList.add(spiderman5);
         return myList;
     }
 
@@ -70,7 +60,7 @@ public class PerformanceTester {
     }
 
 
-    public static void  testSelectionSort() {
+    public static void testSelectionSort() {
         for (int n = 1000; n < 20000; n += 1000) {
             List<Spiderman> spidermanList = randomList(n);
             Kollections.selectionSort(spidermanList);
@@ -84,5 +74,43 @@ public class PerformanceTester {
             Kollections.mergeSort(spidermanList);
             System.out.println(n + ";" + Spiderman.compareCounter);
         }
+    }
+
+    public static void compareListMapToHasMap(int size) {
+        Map<Spiderman, String> hashMap = fillMap(size, true);   //true voor hashmap and false voor listmap
+        Map<Spiderman, String> listMap = fillMap(size, false);    //TODO check implementation eventueel vraag mnr over sprint beschrijving
+
+        long timebefore = System.nanoTime();
+        for (int i = 0; i < size; i++) {
+            String spidermanHashMap = hashMap.get(SpidermanFactory.newFilledSpiderman("Von" + i, "gagamboy", 1.78, 2135, Gender.MAN, LocalDate.of(1995,7, 13))); //TODO ->>>
+        }
+        long timeafter = System.nanoTime();
+        long duration = timeafter - timebefore;
+        System.out.printf("Hashmap: n = %d, equalscount = %d, nanosec = %d\n", size, Spiderman.equalsCounter, duration);
+        Spiderman.equalsCounter = 0;
+
+        timebefore = System.nanoTime();
+        for (int i = 0; i < size; i++) {
+            String spidermanListMap = listMap.get(SpidermanFactory.newFilledSpiderman("Von" + i, "gagamboy", 1.78, 2135, Gender.MAN, LocalDate.of(1995,7, 13))); //TODO ->>>
+        }
+        timeafter = System.nanoTime();
+        duration = timeafter - timebefore;
+        System.out.printf("Listmap: n = %d, equalscount = %d, nanosec = %d\n", size, Spiderman.equalsCounter, duration);
+    }
+
+    private static Map<Spiderman, String> fillMap(int size, boolean whatKindOfMap) {
+        Map<Spiderman, String> map;
+
+        if (whatKindOfMap) {
+            map = new HashMap<>(size);
+        } else {
+            map = new ListMap<>();     //TODO check ofdat je size moet initialeren
+        }
+
+        for (int i = 0; i < size; i++) {
+            Spiderman spiderman = SpidermanFactory.newFilledSpiderman("Von" + i, "Spiderman", 1.73, 61651, Gender.MAN, LocalDate.of(1994, 12, 4));
+            map.put(spiderman, "Ik ben de waarde " + spiderman.getRealName());
+        }
+        return map;
     }
 }

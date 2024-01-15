@@ -3,6 +3,7 @@ package be.kdg.model;
 import java.time.LocalDate;
 import java.util.Objects;
 
+//check m1_herhaling for more code comments
 /**
  * Deze klasse definieert een spiderman uit de vele universums in de multiverse
  *
@@ -27,7 +28,6 @@ public class Spiderman implements Comparable<Spiderman>{
     private LocalDate releaseDate;
 
     //constructors
-
     /**
      * Default Constructor van de klasse met onbekende waardes, en als releasedate de LocalDate.now()
      */
@@ -136,7 +136,6 @@ public class Spiderman implements Comparable<Spiderman>{
         }
 
     }
-
 
     @Override
     public boolean equals(Object o) {

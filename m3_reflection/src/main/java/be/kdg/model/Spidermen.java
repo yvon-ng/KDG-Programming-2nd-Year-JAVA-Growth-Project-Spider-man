@@ -2,6 +2,7 @@ package be.kdg.model;
 
 import java.util.*;
 
+//check m1_herhaling for more code comments
 public class Spidermen {
 
     //inner classes

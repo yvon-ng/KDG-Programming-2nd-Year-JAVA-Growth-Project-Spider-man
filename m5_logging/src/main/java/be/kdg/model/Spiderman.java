@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.Objects;
 import java.util.logging.Logger;
 
+//check m1_herhaling for more code comments
 public class Spiderman implements Comparable<Spiderman>{
 
     //attributen
@@ -56,6 +57,8 @@ public class Spiderman implements Comparable<Spiderman>{
     //setters
     public void setRealName(String realName) {
         if(realName == null || realName.isEmpty()) {
+            //In alle setters waar je een IllegalArgumentException gooit als de meegegeven
+            //parameter foutief is, VERVANG je de throw door een logging te doen met niveau SEVERE
             logger.severe(String.format("Naam: \"%s\" mag niet null zijn voor Spiderman: \"%s\"", realName, this.getRealName()));
 //            throw new IllegalArgumentException("realName must not be empty");
         }else{

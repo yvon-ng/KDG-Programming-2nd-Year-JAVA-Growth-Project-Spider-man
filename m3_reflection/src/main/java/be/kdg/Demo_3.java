@@ -11,6 +11,7 @@ import java.lang.reflect.InvocationTargetException;
 public class Demo_3 {
     public static void main(String[] args) {
         ReflectionTools.ClassAnalysis(SuperHero.class, Spiderman.class, Spidermen.class);
+
         try {
             System.out.println("\n\n------------------------------------------------");
             System.out.println("Aangemaakt object door runAnnotated:");
@@ -19,6 +20,6 @@ public class Demo_3 {
         }catch (InvocationTargetException | NoSuchMethodException | InstantiationException | IllegalAccessException e){
             System.out.println("ERROR " + e.getMessage());
         }
-        //TODO check wrm niet volledig finished by script van mnr
+        //niet volledig finished bij script van mnr (komt wss doordat er geen attributes meer zijn in base class (Spiderman)
     }
 }

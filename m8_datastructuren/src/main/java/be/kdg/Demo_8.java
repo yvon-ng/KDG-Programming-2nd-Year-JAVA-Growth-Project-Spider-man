@@ -69,7 +69,7 @@ public class Demo_8 {
 
         System.out.println("\nTest MergeSort met comparecounter");
 
-        PerformanceTester.testMergeSort();
+//        PerformanceTester.testMergeSort();
 
         System.out.println("\nQuickSorted");
 
@@ -78,7 +78,6 @@ public class Demo_8 {
         for (int i = 0; i < spidermanrandomList.size(); i++) {
             System.out.println(spidermanrandomList.get(i));
         }
-
 
         System.out.println("\nLinear And Binary Search");
 
@@ -90,5 +89,12 @@ public class Demo_8 {
         System.out.printf("Index of spiderman '%s' with alias '%s': %d\n",spiderNotInList.getRealName(), spiderNotInList.getAlias(),Kollections.binarySearch(spidermanrandomList, spiderNotInList));
         System.out.printf("Index of spiderman '%s' with alias '%s': %d\n",spiderNotInList.getRealName(), spiderNotInList.getAlias(),Kollections.binarySearch(spidermanrandomList, spiderNotInList));
 
+
+        System.out.println("\n----------------------------------------------------------------");
+        System.out.println("Groeiproject 9\n");
+
+        PerformanceTester.compareListMapToHasMap(1000);
+
     }
+
 }

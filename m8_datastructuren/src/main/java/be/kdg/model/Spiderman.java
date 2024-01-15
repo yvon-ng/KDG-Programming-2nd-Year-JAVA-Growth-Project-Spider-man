@@ -8,6 +8,7 @@ public class Spiderman implements Comparable<Spiderman>{
 
     //attributen
     public static int compareCounter;
+    public static int equalsCounter;
     private String realName, alias;
     private double height;
     private int earth;
@@ -104,15 +105,16 @@ public class Spiderman implements Comparable<Spiderman>{
 
     @Override
     public boolean equals(Object o) {
+        equalsCounter++;
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Spiderman spiderman = (Spiderman) o;
-        return earth == spiderman.earth && spiderman.realName.equals(realName)  ;
+        return spiderman.realName.equals(realName)  ;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(earth, realName);
+        return Objects.hash(realName);
     }
 
     @Override

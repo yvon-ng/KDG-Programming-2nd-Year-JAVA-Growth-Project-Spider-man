@@ -3,6 +3,7 @@ package be.kdg.model;
 import java.util.*;
 import java.util.logging.Logger;
 
+//check m1_herhaling for more code comments
 public class Spidermen {
 
     //inner classes
@@ -38,8 +39,9 @@ public class Spidermen {
 
     //methodes
     public boolean add(Spiderman spiderman){
+        //Voeg in de multiklasse logging van niveau FINER toe die registreert welke objecten toegevoegd worden aan de TreeSet.
         logger.finer(String.format("De volgende Spiderman '%s' van 'Earth-%d' werd toegevoegd in de lijst", spiderman.getRealName(), spiderman.getEarth()));
-        return spidermen.add(spiderman); // maybe return op appart lijn
+        return spidermen.add(spiderman);
     }
 
     public boolean remove(String realName, int earth) {
@@ -48,6 +50,7 @@ public class Spidermen {
             Spiderman s = iterator.next();
             if (s.getEarth() == earth && s.getRealName().equals(realName)) {
                 iterator.remove();
+                //Voeg in de multiklasse logging van niveau FINER toe die registreert welke objecten verwijderd word uit de TreeSet.
                 logger.finer(String.format("Spiderman '%s' van 'Earth-%d' werd verwijderd uit de lijst", realName, earth));
                 return true;
             }

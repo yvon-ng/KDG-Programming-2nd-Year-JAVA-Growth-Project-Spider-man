@@ -3,6 +3,7 @@ package be.kdg.model;
 import java.time.LocalDate;
 import java.util.Objects;
 
+//check m1_herhaling for more code comments
 public class Spiderman implements Comparable<Spiderman>{
 
     //attributen

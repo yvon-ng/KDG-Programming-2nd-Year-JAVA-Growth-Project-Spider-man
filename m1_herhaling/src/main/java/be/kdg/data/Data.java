@@ -12,6 +12,7 @@ import java.util.List;
 public class Data {
     static List<Spiderman> list = new ArrayList<>();
 
+    //Spiderman data represented in an array purely for readability in Intellj
     private static Spiderman[] spidermen = {
             new Spiderman("Peter Parker", "Spider-Man", 1.77d, 1610, Gender.MAN, LocalDate.of(1962, Month.AUGUST, 31)),
             new Spiderman("Peter B. Parker", "Spider-Man", 1.78d, 616, Gender.MAN, LocalDate.of(2018, Month.DECEMBER, 14)),
@@ -31,6 +32,7 @@ public class Data {
     };
 
     private static void fillData(){
+        //fill the list in with the data/convert array to list
         list.addAll(Arrays.asList(spidermen));
     }
 

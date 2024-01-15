@@ -5,8 +5,11 @@ import be.kdg.reflection.CanRun;
 import java.time.LocalDate;
 import java.util.Objects;
 
+//generalisatie class
+//check m1_herhaling (Class: Spiderman) for more code comments
 public class SuperHero implements Comparable<Spiderman> {
-    //attributen
+
+    //attributes
     private String realName;
     private String alias;
     private double height;
@@ -14,6 +17,7 @@ public class SuperHero implements Comparable<Spiderman> {
     private Gender gender;
     private LocalDate releaseDate;
 
+    //constructors
     public SuperHero(String realName, String alias, double height, int earth, Gender gender, LocalDate releaseDate) {
         setRealName(realName);
         setAlias(alias);

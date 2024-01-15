@@ -104,7 +104,10 @@ public class Kollections {
         quickSort(list, i + 1, end);
     }
 
-    public static <T> int lineairSearch(List<T> list, T element) {
+    public static <T> int
+
+
+    lineairSearch(List<T> list, T element) {
         for (int i = 0; i < list.size(); i++) {
             if (list.get(i).equals(element)) return i;
         }
