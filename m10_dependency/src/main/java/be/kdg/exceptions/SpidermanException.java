@@ -2,8 +2,10 @@ package be.kdg.exceptions;
 
 import java.io.UncheckedIOException;
 
+//Maak een aparte klasse SpideremanException (Unchecked Exception)
 public class SpidermanException extends RuntimeException {
 
+    //Voorzie 5 constructors, naar analogie met de superklasse.
     public SpidermanException(){
         super();
     }

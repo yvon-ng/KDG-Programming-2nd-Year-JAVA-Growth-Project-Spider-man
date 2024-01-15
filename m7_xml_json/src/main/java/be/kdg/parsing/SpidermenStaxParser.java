@@ -12,9 +12,13 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
 public class SpidermenStaxParser {
+    //Voorzie hier 2 private attributen: een object van de multiklasse en een XMLStreamWriter.
+    //attributes
     private Spidermen spidermen;
-    private IndentingXMLStreamWriter writer; // TODO: Kan zijn dat mnr tool dit niet count
+    private IndentingXMLStreamWriter writer; //Kan zijn dat mnr tool dit niet count (omdat het niet XMLStreamWriter)
 
+    //constructors
+    //Voorzie ook een constructor met 2 parameters: de multiklasse en een String met het pad waarnaar we de data gaan wegschrijven
     public SpidermenStaxParser(Spidermen spidermen, String path) {
         this.spidermen = spidermen;
         try {
@@ -26,7 +30,8 @@ public class SpidermenStaxParser {
         }
     }
 
-
+    //methodes
+    //Voorzie een methode die het volledige multiobject via StAX wegschrijft.
     public void staxWriteXML() {
         try {
             writer.writeStartDocument();
@@ -35,37 +40,30 @@ public class SpidermenStaxParser {
                 writeElement(s);
             }
             writer.writeEndElement();
+            writer.writeEndDocument();
             writer.close();
-        }catch(XMLStreamException e){
-                throw new RuntimeException(e);
+        } catch (XMLStreamException e) {
+            throw new RuntimeException(e);
         }
     }
 
-        private void writeElement (Spiderman spiderman){
-            try {
-                writer.writeStartElement("spiderman");
+    private void writeElement(Spiderman spiderman) throws XMLStreamException {
+            writer.writeStartElement("spiderman");
 
-                writer.writeAttribute("release-date", spiderman.getReleaseDate().toString());
-                writer.writeStartElement("real-name");
-                writer.writeCharacters(spiderman.getRealName());
-                writer.writeEndElement(); //realname
-                writer.writeStartElement("alias");
-                writer.writeCharacters(spiderman.getAlias());
-                writer.writeEndElement(); // alias
-                writer.writeStartElement("height");
-                writer.writeCharacters(spiderman.getHeight()+"");
-                writer.writeEndElement(); // height
-                writer.writeStartElement("earth");
-                writer.writeCharacters(spiderman.getEarth()+"");
-                writer.writeEndElement(); // earth
-                writer.writeStartElement("gender");
-                writer.writeCharacters(spiderman.getGender().toString());
-                writer.writeEndElement(); // gender
+            writer.writeAttribute("release-date", spiderman.getReleaseDate().toString()); //Eén van de attributes van het basisobject gebruik je als xml-attribute
+            writeElement("real-name", spiderman.getRealName());
+            writeElement("alias", spiderman.getAlias());
+            writeElement("height", spiderman.getHeight() + ""); //alle waardes omzetten naar string
+            writeElement("earth", spiderman.getEarth() + ""); //alle waardes omzetten naar string
+            writeElement("gender", spiderman.getGender().toString()); //alle waardes omzetten naar string
 
-                writer.writeEndElement(); //spiderman
-
-            } catch (XMLStreamException e) {
-                throw new RuntimeException(e);
-            }
-        }
+            writer.writeEndElement(); //spiderman
     }
+
+    //Vermijd redundante code: schrijf elk element weg via een afzonderlijke private methode (using method overloading)
+    private void writeElement(String elementName, String value) throws XMLStreamException {
+        writer.writeStartElement(elementName);
+        writer.writeCharacters(value);
+        writer.writeEndElement();
+    }
+}

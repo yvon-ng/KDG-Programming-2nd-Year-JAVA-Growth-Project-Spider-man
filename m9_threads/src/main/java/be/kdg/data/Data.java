@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+//check m1_herhaling for more code comments
 public class Data {
     static List<Spiderman> list = new ArrayList<>();
 

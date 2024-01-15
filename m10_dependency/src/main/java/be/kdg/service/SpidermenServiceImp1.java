@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 public class SpidermenServiceImp1 implements SpidermanService{
+    //attributes
     private SpidermanDao spidermanDao;
 
     // Dependency injection
@@ -15,6 +16,7 @@ public class SpidermenServiceImp1 implements SpidermanService{
         this.spidermanDao = spidermanDao;
     }
 
+    //methods
     @Override
     public List<Spiderman> getAllSpidermen() {
         return spidermanDao.getAllSpidermen();
@@ -22,23 +24,24 @@ public class SpidermenServiceImp1 implements SpidermanService{
 
     @Override
     public void addSpiderman(String realName, String earthString, LocalDate releaseDate) {
-        if(realName == null || realName.isBlank()){
+        if(realName == null || realName.isBlank()){ //validation
             throw new SpidermanException("Real Name is required");
         }
         int earthNumber;
         try {
-            earthNumber = Integer.parseInt(earthString);
+            earthNumber = Integer.parseInt(earthString); //validation
         }catch (NumberFormatException e){
             throw new SpidermanException("Earth must be a number and is required");
         }
-        if(earthNumber <= 0){
+        if(earthNumber <= 0){ //validation enkel positieve getallen
             throw new SpidermanException("Earth cannot be negative or 0");
         }
-        if(releaseDate == null){
+        if(releaseDate == null){ //validation
             throw new SpidermanException("Realease Date is required");
-        }else if(releaseDate.isAfter(LocalDate.now())){
+        }else if(releaseDate.isAfter(LocalDate.now())){ //validation release date kan niet in de toekomst
             throw new SpidermanException("Realease Date cannot be in the future");
         }
+        //als alle validations lukt dan insert spiderman als record in de db
         Spiderman spiderman = new Spiderman(realName, earthNumber, releaseDate);
         spidermanDao.insert(spiderman);
     }

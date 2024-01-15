@@ -36,23 +36,22 @@ public class HashMap<K, V> implements Map<K, V> {
 
     @Override
     public void put(K key, V value) {
-        //TODO: werk uit
-        int bucketIndex = hash(key);
-        Node<K, V> currentNode = buckets[bucketIndex];
+        int bucketIndex = hash(key); //calculates the hash value of the key to determine the index
+        Node<K, V> currentNode = buckets[bucketIndex]; //initializes a reference to the first node in the list (bucket) corresponding to the hash value.
 
         //Check ofdat de key al bestaat in de map
         while(currentNode != null){
             if(currentNode.key.equals(key)){
                 //key werd gevonden,
-                currentNode.value = value;
+                currentNode.value = value; //update de value
                 return;
             }
             currentNode = currentNode.next;
         }
-
-        Node<K, V> newNode = new Node<>(key, value);
-        newNode.next = buckets[bucketIndex];
-        buckets[bucketIndex] = newNode;
+        //if key is not found
+        Node<K, V> newNode = new Node<>(key, value); //Creates a new node with the given key and value.
+        newNode.next = buckets[bucketIndex]; //Links the new node to the beginning of the list in the bucket
+        buckets[bucketIndex] = newNode; // Updates the head of the linked list in the specified bucket to be the new node.
         size++;
     }
 
@@ -63,16 +62,18 @@ public class HashMap<K, V> implements Map<K, V> {
 
     @Override
     public V get(K key) {
-        //TODO: werk uit
-        int bucketIndex = hash(key);
-        Node<K, V> currentNode = buckets[bucketIndex];
+        int bucketIndex = hash(key); // calculates the hash value of the key to determine the index
+        Node<K, V> currentNode = buckets[bucketIndex]; //// initializes a reference to the first node in the list (bucket) corresponding to the hash value.
 
+        // Iterate through the linked list in the specified bucket
         while(currentNode != null){
             if(currentNode.key.equals(key)){
+                // Key found, return value
                 return currentNode.value;
             }
             currentNode = currentNode.next;
         }
+        //key not found
         return null;
     }
 

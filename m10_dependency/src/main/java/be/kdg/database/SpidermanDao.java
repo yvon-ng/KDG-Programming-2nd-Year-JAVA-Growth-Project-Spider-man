@@ -10,5 +10,7 @@ public interface SpidermanDao {
     boolean update(Spiderman spiderman);
     Spiderman retrieve(String realName, int earth);
     List<Spiderman> sortedOn(String query);
+
+    //De interface DictatorDao vul je aan met de methode getAllSpidermen
     List<Spiderman> getAllSpidermen();
 }

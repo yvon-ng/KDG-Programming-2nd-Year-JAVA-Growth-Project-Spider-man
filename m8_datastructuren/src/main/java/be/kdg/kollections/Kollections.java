@@ -10,15 +10,24 @@ public class Kollections {
     private Kollections() {
     }
 
+    /*
+    Selection Sort =
+    Iterate through the array.
+    In each iteration, find the smallest element in the unsorted portion.
+    Swap it with the first element of the unsorted part.
+    Repeat until the entire array is sorted.
+     */
     public static <T extends Comparable<T>> void selectionSort(List<T> list) {
-        for (int i = 0; i < list.size() - 1; i++) {
+        for (int i = 0; i < list.size() - 1; i++) { //laatste element gaat altijd de grootste zijn
             int indexSmallest = i;
+            // Find the index of the smallest element in the unsorted part
             for (int j = i + 1; j < list.size(); j++) {
                 if (list.get(j).compareTo(list.get(indexSmallest)) < 0) {
                     indexSmallest = j;
                 }
             }
-            if (indexSmallest != i) { //swap place
+            if (indexSmallest != i) {
+                //swap the 2 index from place
                 T temp = list.get(i);
                 list.set(i, list.get(indexSmallest));
                 list.set(indexSmallest, temp);
@@ -45,12 +54,10 @@ public class Kollections {
         // Merge the sorted halves
         merge(list, from, to);
 
-
-        //TODO vraag iemand hoe ze dit hebben geimplementeerd
     }
 
     //from and to inclusive
-    private static <T extends Comparable<T>> void merge(List<T> list, int from, int to) { //TODO if check juiste chatgpt
+    private static <T extends Comparable<T>> void merge(List<T> list, int from, int to) {
         List<T> mergedList = new ArrayList<>();
         int startSecondList = from + (to - from) / 2 + 1;
         int index1 = from;
@@ -106,7 +113,6 @@ public class Kollections {
 
     public static <T> int
 
-
     lineairSearch(List<T> list, T element) {
         for (int i = 0; i < list.size(); i++) {
             if (list.get(i).equals(element)) return i;
@@ -120,7 +126,7 @@ public class Kollections {
 
     private static <T extends Comparable<T>> int binarySearch(List<T> sortedList, T element, int from, int to) {
         if (from <= to) {
-            int mid = from + (to - from) / 2;
+            int mid = from + (to - from) / 2; //locate the middle
 
             if (sortedList.get(mid).equals(element)) {
                 return mid; // Element found

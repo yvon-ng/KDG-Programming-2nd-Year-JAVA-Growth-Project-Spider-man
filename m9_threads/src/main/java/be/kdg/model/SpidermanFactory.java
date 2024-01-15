@@ -4,16 +4,18 @@ import java.time.LocalDate;
 import java.util.Random;
 
 public class SpidermanFactory {
-
+    //constants
     private static final String VOWELS = "aeiou";
     private static final String CONSONANTS = "bcdfghjklmnpqrstvwxyz";
 
+    //static attributes
     private static final Random r = new Random();
 
+    //constructors
     private SpidermanFactory() {
-
     }
 
+    //methodes
     public static Spiderman newEmptySpiderman() {
         return new Spiderman();
     }

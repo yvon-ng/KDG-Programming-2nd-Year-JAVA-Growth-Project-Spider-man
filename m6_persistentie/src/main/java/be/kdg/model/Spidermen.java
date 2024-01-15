@@ -4,6 +4,7 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.util.*;
 
+//check m1_herhaling for more code comments
 public class Spidermen implements Serializable {
 
     //inner classes
@@ -36,8 +37,18 @@ public class Spidermen implements Serializable {
     //attributen
     private final TreeSet<Spiderman> spidermen;
 
+    //constructors
     public Spidermen(List<Spiderman> spidermanList) {
         spidermen = new TreeSet<>(spidermanList);
+    }
+
+    //getters
+    public int getSize(){
+        return spidermen.size();
+    }
+
+    public TreeSet<Spiderman> getSpidermen() {
+        return spidermen;
     }
 
     //methodes
@@ -82,14 +93,6 @@ public class Spidermen implements Serializable {
         List<Spiderman> sortedList = new ArrayList<>(spidermen);
         sortedList.sort(new comparatorRelaseDate());
         return sortedList;
-    }
-
-    public int getSize(){
-        return spidermen.size();
-    }
-
-    public TreeSet<Spiderman> getSpidermen() {
-        return spidermen;
     }
 
     @Override

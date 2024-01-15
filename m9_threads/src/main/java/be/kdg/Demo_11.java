@@ -12,18 +12,25 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
 public class Demo_11 {
+    //global variables
     private static final int TEST_COUNT = 100;
 
     public static void main(String[] args) {
+        //Maak drie XxxCallable objecten; elk krijgt een ander Predicate mee en zal dus een specifieke List aanmaken
         SpidermanCallable spidermanCallableVrouwen = new SpidermanCallable(spiderman -> spiderman.getGender().equals(Gender.WOMAN));
         SpidermanCallable spidermanCallableSingularEarth = new SpidermanCallable(spiderman -> spiderman.getEarth() < 10);
         SpidermanCallable spidermanCallableAliasStartingV = new SpidermanCallable(spiderman -> spiderman.getAlias().toUpperCase().startsWith("V"));
 
+        //Maak gebruik van een fixed threadpool om alle XxxCallable threads parallel te laten uitvoeren.
         ExecutorService pool = Executors.newFixedThreadPool(3);
+
+        //Vang de resultaten op in een Future object.
         List<Future<List<Spiderman>>> futures = new ArrayList<>();
 
+        //Meet de tijd die de threads nodig hadden om hun job te doen
         double totalTime = 0;
 
+        //Doe dit alles in een lus die 100 keer draait (voorzie hiervoor een globale variabele TEST_COUNT)
         for (int i = 0; i < TEST_COUNT; i++) {
             long startTime = System.currentTimeMillis();
             Future<List<Spiderman>> future1 = pool.submit(spidermanCallableVrouwen);
@@ -50,15 +57,8 @@ public class Demo_11 {
 
         pool.shutdown();
 
+        //Toon tenslotte de gemiddelde tijd in millisec.
         double averageTime = totalTime / TEST_COUNT;
-//        for (Future<List<Spiderman>> spidermanFuture : list) {
-//            try {
-//                System.out.println(spidermanFuture.get());
-//            } catch (InterruptedException | ExecutionException e) {
-//                throw new RuntimeException(e);
-//            }
-//        }
         System.out.printf("3 Futures verzamelen elk %d dictators (gemiddelde uit %d runs): %.1f ms%n", spidermanCallableVrouwen.call().size(), TEST_COUNT, averageTime);
-
     }
 }

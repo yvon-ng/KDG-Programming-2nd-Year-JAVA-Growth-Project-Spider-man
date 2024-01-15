@@ -13,6 +13,7 @@ import javafx.stage.Stage;
 public class Main extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
+        //In de methode start instantieer je de dao, de service, de view en de presenter.
         SpidermanDao spidermanDbDao = SpidermanDbDao.getInstance();
         SpidermanView spidermanView = new SpidermanView();
         SpidermanService serviceImp1 = new SpidermenServiceImp1(spidermanDbDao);
@@ -23,7 +24,7 @@ public class Main extends Application {
         primaryStage.show();
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) { //moet via graddle runnen anders werkt het niet
         launch(args);
     }
 

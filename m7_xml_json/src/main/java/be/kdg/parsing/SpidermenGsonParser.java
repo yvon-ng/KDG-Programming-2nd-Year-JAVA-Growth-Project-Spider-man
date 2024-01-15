@@ -12,11 +12,13 @@ import java.time.LocalDate;
 import java.util.Formatter;
 
 public class SpidermenGsonParser {
+    //static attributes
     static GsonBuilder gsonBuilder = new GsonBuilder();
 
+    //static methode om de data in JSON-formaat weg te schrijven via Gson-technologie
     public static void writeJson(Spidermen spidermen, String fileName) {
         Gson gson = setupGson(gsonBuilder);
-        String jsonString = gson.toJson(spidermen); //kan zijn spider.getspidermen() Zie groeiproject
+        String jsonString = gson.toJson(spidermen); //kan zijn spider.getspidermen() Zie groeiproject (meneer zei maakt niet uit)
         try {
             Formatter formatter = new Formatter(fileName);
             formatter.format(jsonString);
@@ -26,6 +28,7 @@ public class SpidermenGsonParser {
         }
     }
 
+    //methode om de data in JSON-formaat in te lezen via Gson-technologie.
     public static Spidermen readJson(String fileName){
         Gson gson = setupGson(gsonBuilder);
         try(BufferedReader bufferedReader = new BufferedReader(new FileReader(fileName))) {
@@ -35,6 +38,7 @@ public class SpidermenGsonParser {
         }
     }
 
+    // Setup Gson with pretty printing and custom LocalDate adapter
     private static Gson setupGson(GsonBuilder gsonBuilder){
         gsonBuilder.setPrettyPrinting();
         gsonBuilder.registerTypeAdapter(LocalDate.class, new LocalDateGsonAdapter().nullSafe());

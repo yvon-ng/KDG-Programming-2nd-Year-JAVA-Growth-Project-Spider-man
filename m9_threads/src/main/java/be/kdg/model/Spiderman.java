@@ -3,9 +3,11 @@ package be.kdg.model;
 import java.time.LocalDate;
 import java.util.Objects;
 
-public final class  Spiderman implements Comparable<Spiderman>{
-
+//check m1_herhaling for more code comments
+//Maak de basisklasse immutable
+public final class  Spiderman implements Comparable<Spiderman>{ //Verhinder overerving.
     //attributen
+    //Zorg ervoor dat alle attributen ingekapseld zijn en maak ze onwijzigbaar nadat ze geïnitialiseerd worden via de constructor
     private final String realName;
     private final String alias;
     private final double height;
@@ -52,6 +54,10 @@ public final class  Spiderman implements Comparable<Spiderman>{
         return releaseDate;
     }
 
+    //setters
+    //Verwijder ook alle setters.
+
+    //methodes
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

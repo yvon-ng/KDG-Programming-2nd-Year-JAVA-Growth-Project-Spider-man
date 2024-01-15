@@ -11,6 +11,8 @@ import java.time.LocalDate;
 
 public class SpidermanView extends BorderPane {
 
+    //attributes
+    //Voorzie een TableView, een aantal TextFields en een DatePicker.
     private TableView tvSpidermen;
     private TextField tfRealName;
     private TextField tfEarth;
@@ -42,7 +44,9 @@ public class SpidermanView extends BorderPane {
         BorderPane.setMargin(hbBottom, new Insets(10));
     }
 
-    public TableView getTvSpidermen() {
+    //Voorzie in de viewklasse ook package-private getters voor deze componenten, zodat de presenter (die in dezelfde package zit) de belangrijke componenten kan benaderen.
+
+    TableView getTvSpidermen() {
         return tvSpidermen;
     }
 

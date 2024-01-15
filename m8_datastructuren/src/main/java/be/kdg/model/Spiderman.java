@@ -3,12 +3,13 @@ package be.kdg.model;
 import java.time.LocalDate;
 import java.util.Objects;
 
+//check m1_herhaling for more code comments
 public class Spiderman implements Comparable<Spiderman>{
-
-
-    //attributen
+    //static attributes
     public static int compareCounter;
     public static int equalsCounter;
+
+    //attributes
     private String realName, alias;
     private double height;
     private int earth;
@@ -102,7 +103,7 @@ public class Spiderman implements Comparable<Spiderman>{
 
     }
 
-
+    //Pas in de basisklasse de methoden equals en hashCode aan, zodat ze testen op één identificerend String-attribuut
     @Override
     public boolean equals(Object o) {
         equalsCounter++;
@@ -117,6 +118,7 @@ public class Spiderman implements Comparable<Spiderman>{
         return Objects.hash(realName);
     }
 
+    //Zorg er ook voor dat de compareTo in de basisklasse op hetzelfde String-attribuut vergelijkt
     @Override
     public int compareTo(Spiderman o) {
         compareCounter++;

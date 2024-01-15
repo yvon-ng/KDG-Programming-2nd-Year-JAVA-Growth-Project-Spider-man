@@ -10,29 +10,40 @@ import java.util.List;
 import java.util.logging.Logger;
 
 public class SpidermanDbDao implements SpidermanDao {
-    private static final Logger logger = Logger.getLogger(SpidermanDbDao.class.getName());
+    //attributes
+    //We gebruiken eenzelfde Connection voor alle database interactie in de DAO
     private Connection connection;
+    //Voorzie een private Logger om alle SQLExceptions af te handelen.
+    private static final Logger logger = Logger.getLogger(SpidermanDbDao.class.getName());
 
+    //constructors
     public SpidermanDbDao() {
+        //Via de constructor komt het databasePath binnen. Maak een Connection met de database.
         try {
             connection = DriverManager.getConnection("jdbc:hsqldb:file:db/spidermen", "sa", "");
         } catch (SQLException e) {
+            //loggen met level SEVERE en een eigen foutboodschap met de SQLException-message
             logger.severe("ERROR: Failed to connect to Database: " + e.getMessage());
         }
-
         createTable();
     }
 
+    //methodes
+    //Voorzie een methode close die de connection sluit.
     public void close() {
         try {
-            connection.close();
+            if(connection != null) {
+                connection.close();
+            }
         } catch (SQLException e) {
             logger.severe("ERROR: Couldn't close connection to Database: " + e.getMessage());
         }
     }
 
-    public void createTable() {
+    //Voorzie een methode createTable die de database-tabel en alle velden definieert
+    private void createTable() {
         try (Statement statement = connection.createStatement()) {
+            //Voeg in createTable voor de create een statement toe dat de tabel dropt als die reeds bestaat.
             boolean statusDrop = statement.execute("DROP TABLE IF EXISTS tbl_spidermen");
         } catch (SQLException e) {
             logger.severe("ERROR: Couldn't delete existing table: " + e.getMessage());
@@ -47,7 +58,9 @@ public class SpidermanDbDao implements SpidermanDao {
 
     @Override
     public boolean insert(Spiderman spiderman) {
+        //Als parameter komt een basisobject binnen dat moet toegevoegd worden aan de database
         String sql = "INSERT INTO tbl_spidermen(real_name, alias, height, earth, gender, release_date) VALUES(?,?,?,?,?,?)";
+        //Vanwege de "try-with-resource" statement is het niet meer nodige om expliciet de prepared statement te sluiten.
         try (PreparedStatement prep = connection.prepareStatement(sql)) {
             convertSpiderman(spiderman, prep);
             prep.executeUpdate();
@@ -59,19 +72,20 @@ public class SpidermanDbDao implements SpidermanDao {
     }
 
     private void convertSpiderman(Spiderman spiderman, PreparedStatement prep) throws SQLException {
+        //conversion from java to sql
         prep.setString(1, spiderman.getRealName());
         prep.setString(2, spiderman.getAlias());
         prep.setDouble(3, spiderman.getHeight());
         prep.setInt(4, spiderman.getEarth());
-        prep.setString(5, spiderman.getGender().name());
-        prep.setDate(6, Date.valueOf(spiderman.getReleaseDate()));
+        prep.setString(5, spiderman.getGender().name()); //enumtype moet je omzetten naar String
+        prep.setDate(6, Date.valueOf(spiderman.getReleaseDate())); //LocalDate moet je omzetten naar java.sql.Date
     }
 
-
+    //Als parameter komt een String binnen waarop gezocht moet worden. Verwijder het record dat hieraan voldoet
     @Override
-    public boolean delete(String realName, int earth) {
+    public boolean delete(String realName, int earth) { //uniqueness van een spiderman wordt bepaald door realName en earth
         try (Statement statement = connection.createStatement()) {
-            if (realName.equals("*")) {
+            if (realName.equals("*")) { //OAls er als parameter een “*” meegegeven wordt, verwijder je ALLE records.
                 return statement.execute("DELETE FROM tbl_spidermen");
             } else {
                 String sql = "DELETE FROM tbl_spidermen WHERE upper(REAL_NAME) = '" + realName.toUpperCase() +"' AND EARTH = " + earth;
@@ -84,6 +98,7 @@ public class SpidermanDbDao implements SpidermanDao {
         }
     }
 
+    //Als parameter komt het gewijzigde basisobject binnen als return-value geef je een boolean terug
     @Override
     public boolean update(Spiderman spiderman) {
         String sql = "UPDATE tbl_spidermen SET real_name = ?, alias = ?, height = ?, earth = ?, gender = ?, release_date = ? WHERE id = ?";
@@ -98,17 +113,18 @@ public class SpidermanDbDao implements SpidermanDao {
         }
     }
 
+    //Als parameter komt een String binnen waarop gezocht moet worden Als return-value wordt een gevuld basisobject teruggegeven
     @Override
     public Spiderman retrieve(String realName, int earth) {
         String sql = "SELECT * FROM tbl_spidermen WHERE REAL_NAME = '" + realName + "' AND EARTH = " + earth;
         try (Statement statement = connection.createStatement()) {
             ResultSet resultSet = statement.executeQuery(sql);
             while (resultSet.next()) {
-                int id = resultSet.getInt("ID");
+                int id = resultSet.getInt("ID"); //lees ook de PK in en gebruik de nieuwe constructor
                 String alias = resultSet.getString("ALIAS");
                 double height = resultSet.getDouble("HEIGHT");
-                Gender gender = Gender.valueOf(resultSet.getString("GENDER"));
-                LocalDate releaseDate = resultSet.getDate("RELEASE_DATE").toLocalDate();
+                Gender gender = Gender.valueOf(resultSet.getString("GENDER")); //String moet je omzetten naar een enumtype
+                LocalDate releaseDate = resultSet.getDate("RELEASE_DATE").toLocalDate(); //Date-waarde moet je omzetten naar een localDate
                 return new Spiderman(id, realName, alias, height, earth, gender, releaseDate);
             }
         } catch (SQLException e) {
@@ -117,11 +133,12 @@ public class SpidermanDbDao implements SpidermanDao {
         return null;
     }
 
+    //Als parameter komt een query-string binnen Laat het sorteren over aan de databank (ORDER BY)
     @Override
     public List<Spiderman> sortedOn(String query) {
         try (Statement statement = connection.createStatement()) {
             ResultSet resultSet = statement.executeQuery(query);
-            List<Spiderman> spidermanList = new ArrayList<Spiderman>();
+            List<Spiderman> spidermanList = new ArrayList<>();
             while(resultSet.next()) {
                 String realName = resultSet.getString("REAL_NAME");
                 String alias = resultSet.getString("ALIAS");
@@ -133,6 +150,7 @@ public class SpidermanDbDao implements SpidermanDao {
                 Spiderman spiderman = new Spiderman(id, realName, alias, height, earth, gender, releaseDate);
                 spidermanList.add(spiderman);
             }
+            // Als resultaat geef je een gesorteerde List terug
             return spidermanList;
         } catch (SQLException e) {
             logger.severe("ERROR: Couldn't read resultSet: " + e.getMessage());
@@ -140,6 +158,7 @@ public class SpidermanDbDao implements SpidermanDao {
         }
     }
 
+    //Schrijf nu een aantal andere sortedOnXXX methoden die de bovenstaande sortedOn methode oproepen met een specifieke query als parameter.
     public List<Spiderman> sortedOnReleaseDate(){
         return sortedOn("SELECT * FROM tbl_spidermen ORDER BY RELEASE_DATE");
     }

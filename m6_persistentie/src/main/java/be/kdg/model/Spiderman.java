@@ -5,16 +5,17 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.Objects;
 
+//check m1_herhaling for more code comments
 public class Spiderman implements Comparable<Spiderman>, Serializable {
 
     //static attribuut
     @Serial
     private static final long serialVersionUID = 1L;
 
-    //attributen
-    private int id;
+    //attributes
+    private int id; //Maak een extra attribuut id van het type int. Dit wordt de PK.
     private String realName, alias;
-    private transient double height;
+    private transient double height; //Kies drie minder belangrijke attributen en markeer die als transient.
     private int earth;
     private transient Gender gender;
     private transient LocalDate releaseDate;
@@ -24,10 +25,12 @@ public class Spiderman implements Comparable<Spiderman>, Serializable {
         this("Unknown", "Unknown", 0, 0, Gender.UNKNOWN, LocalDate.now());
     }
 
+    //In de oude constructor, roep je de nieuwe constructor aan met de id by default op -1
     public Spiderman(String realName, String alias, double height, int earth, Gender gender, LocalDate releaseDate) {
         this(-1, realName, alias, height, earth, gender, releaseDate);
     }
 
+    //Maak een kopie van de bestaande constructor en voeg een extra id parameter toe
     public Spiderman(int id, String realName, String alias, double height, int earth, Gender gender, LocalDate releaseDate) {
         setId(id);
         setRealName(realName);
@@ -39,7 +42,6 @@ public class Spiderman implements Comparable<Spiderman>, Serializable {
     }
 
     //getters
-
     public int getId() {
         return id;
     }
@@ -69,7 +71,6 @@ public class Spiderman implements Comparable<Spiderman>, Serializable {
     }
 
     //setters
-
     public void setId(int id) {
         this.id = id;
     }
@@ -120,7 +121,6 @@ public class Spiderman implements Comparable<Spiderman>, Serializable {
         }
 
     }
-
 
     @Override
     public boolean equals(Object o) {

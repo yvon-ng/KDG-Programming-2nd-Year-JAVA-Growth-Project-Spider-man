@@ -3,8 +3,8 @@ package be.kdg.model;
 import java.util.*;
 import java.util.concurrent.ArrayBlockingQueue;
 
+//check m1_herhaling for more code comments
 public class Spidermen {
-
     //inner classes
     public static class comparatorEarth implements Comparator<Spiderman>{
 
@@ -29,8 +29,10 @@ public class Spidermen {
     }
 
     //attributen
-    private final ArrayBlockingQueue<Spiderman> spidermen;
+    private final ArrayBlockingQueue<Spiderman> spidermen; //In plaats van TreeSet gebruik je een threadsafe collection: ArrayBlockingQueue
 
+    //constructors
+    //Zorg voor een constructor waarbij de capacity van de ArrayBlockingQueue als parameter binnenkomt.
     public Spidermen(int capacity) {
         spidermen = new ArrayBlockingQueue<>(capacity);
     }

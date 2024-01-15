@@ -11,9 +11,9 @@ import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
 import java.time.LocalDate;
 import java.util.Objects;
 
-@XmlType(propOrder = {"realName", "alias", "height", "earth", "gender"})
+//check m1_herhaling for more code comments
+@XmlType(propOrder = {"realName", "alias", "height", "earth", "gender"}) //Gebruik een annotatie om de volgorde van de tags vast te leggen
 public class Spiderman implements Comparable<Spiderman>{
-
     //attributen
     private String realName, alias;
     private double height;
@@ -22,6 +22,7 @@ public class Spiderman implements Comparable<Spiderman>{
     private LocalDate releaseDate;
 
     //constructors
+    //een default constructor moet aanwezig zijn (wordt opgroepen door JAXB)
     public Spiderman(){
         this("Unknown", "Unknown", 0, 0, Gender.UNKNOWN, LocalDate.now());
     }
@@ -61,7 +62,7 @@ public class Spiderman implements Comparable<Spiderman>{
     }
 
     //setters
-    @XmlElement(name = "real-name")
+    @XmlElement(name = "real-name") //Attributen met hoofdletters in het midden, annoteer de methoden om ze weg te schrijven volgens de XML conventie
     public void setRealName(String realName) {
         if(realName == null || realName.isEmpty()) {
             throw new IllegalArgumentException("realName must not be empty");
@@ -100,8 +101,8 @@ public class Spiderman implements Comparable<Spiderman>{
         this.gender = gender;
     }
 
-    @XmlAttribute(name = "release-date")
-    @XmlJavaTypeAdapter(LocalDateXmlAdapter.class)
+    @XmlAttribute(name = "release-date") //Gebruik een annotatie boven een van de setters waar je naar een XML-attribute moet mappe
+    @XmlJavaTypeAdapter(LocalDateXmlAdapter.class) //Gebruik @XmlJavaTypeAdapter boven elke setter van het type LocalDate. Verwijs daar naar een apart te schrijven klasse LocalDateXmlAdapter
     public void setReleaseDate(LocalDate releaseDate) {
         if(releaseDate.isAfter(LocalDate.now())){
             throw new IllegalArgumentException("Release date cannot be in the future");

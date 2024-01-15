@@ -1,5 +1,7 @@
 package be.kdg.kollections.lists;
 
+import be.kdg.kollections.Kollections;
+
 public class ArrayList<E> implements List<E> {
     private static final int INITIAL_CAPACITY = 10;
     private Object[] elements;
@@ -37,15 +39,18 @@ public class ArrayList<E> implements List<E> {
 
     @Override
     public int indexOf(E element) {
-        for(int i = 0; i < size; i++) {
+        /*for(int i = 0; i < size; i++) {
             if(element.equals(elements[i])) {
                 return i;
             }
         }
-        return -1; // element is niet in de lijst
+        return -1; // element is niet in de lijst*/
+        //Maak in de indexOf-methode gebruik van Kollections.linearSearch
+        return Kollections.lineairSearch(this, element);
     }
 
     private void expand() {
+        //Optimaliseer de methode expand Gebruik daar geen lus, maar wel System.arrayCopy
         int newCapacity = elements.length * 2;
         Object[] newElements = new Object[newCapacity];
         System.arraycopy(elements, 0, newElements, 0, size);
@@ -54,10 +59,11 @@ public class ArrayList<E> implements List<E> {
 
     @Override
     public void add(int index, E element) {
-        if (index > this.size || index < 0) {
+        if (index > this.size || index < 0) { //check for valid index)
             throw new IndexOutOfBoundsException("index: " + index + ", size: " + size);
         }
-        if (size == elements.length) {
+
+        if (size == elements.length) { //wanneer arraylist vol dan vergroot size
             expand();
         }
 

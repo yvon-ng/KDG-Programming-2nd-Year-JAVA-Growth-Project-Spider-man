@@ -5,6 +5,7 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 
 import java.util.*;
 
+//check m1_herhaling for more code comments
 @XmlRootElement
 public class Spidermen {
 
@@ -32,18 +33,16 @@ public class Spidermen {
     }
 
     //attributen
+    //Verander de ingekapselde TreeSet naar ArrayList, pas de code hieraan aan en voorzie een setter en getter naar deze list
     private ArrayList<Spiderman> spidermen;
 
+    //constructors
+    //een default constructor moet aanwezig zijn (wordt opgroepen door JAXB)
     public Spidermen() {
     }
 
     public Spidermen(List<Spiderman> spidermanList) {
         spidermen = new ArrayList<>(spidermanList);
-    }
-
-    @XmlElement(name = "spiderman")
-    public void setSpidermen(ArrayList<Spiderman> spidermen) {
-        this.spidermen = spidermen;
     }
 
     //methodes
@@ -90,6 +89,13 @@ public class Spidermen {
         return sortedList;
     }
 
+    //Setters
+    @XmlElement(name = "spiderman") //Gebruik @XmlElement boven de methode setSpidermen
+    public void setSpidermen(ArrayList<Spiderman> spidermen) {
+        this.spidermen = spidermen;
+    }
+
+    //getters
     public int getSize(){
         return spidermen.size();
     }
@@ -97,6 +103,4 @@ public class Spidermen {
     public ArrayList<Spiderman> getSpidermen() {
         return spidermen;
     }
-
-
 }
